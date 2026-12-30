@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>2026 회고 · 2027 목표</title>
+  <meta property="og:title" content="2026을 돌아보며, 2027을 그리며" />
+  <meta property="og:description" content="5개씩 가볍게 (최대 10개까지) 적고 예쁜 카드로 남겨 보세요." />
+  <meta name="theme-color" content="#f7f3ec" />
+  <style>
+    /*
+      Design concept (own-look):
+      Three possible objects: (1) linen New Year postcard in warm cream & charcoal ink,
+      (2) midnight sparkler chalkboard, (3) botanical glass greenhouse journal.
+      Chosen: (1) Linen New Year postcard — warm sunlit cream paper (#f7f3ec),
+      deep espresso ink (#2a2520), muted terracotta accent (#b86b4b) for 2026 warmth
+      and calm sage (#537062) for 2027 fresh start. Ultra simple, airy, quiet,
+      zero clutter — feels like writing 5 honest lines on thick stationery on Dec 31.
+    */
+    :root {
+      --paper: #f7f3ec;
+      --sheet: #fffdf9;
+      --ink: #2a2520;
+      --muted: #786e63;
+      --line: #e6dfd3;
+      --line-focus: #b86b4b;
+      --y2026: #b86b4b;
+      --y2026-soft: #f5ebe6;
+      --y2027: #4e6e5e;
+      --y2027-soft: #e9f0ec;
+      --shadow: 0 12px 34px rgba(42, 37, 32, 0.06);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 28px 18px calc(48px + env(safe-area-inset-bottom));
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(184, 107, 75, 0.07), transparent 42%),
+        radial-gradient(circle at 90% 92%, rgba(78, 110, 94, 0.08), transparent 44%);
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 12px 8px 26px;
+    }
+    .stamp {
+      display: inline-block;
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: rgba(255, 253, 249, 0.7);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-family: "Hahmlet", "Pretendard", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(24px, 6.2vw, 31px);
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Privacy promise */
+    .privacy-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: rgba(255, 253, 249, 0.65);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Sheet cards */
+    .sheet {
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .sheet-title {
+      margin: 0;
+      font-family: "Hahmlet", "Pretendard", Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .dot-2026 { background: var(--y2026); }
+    .dot-2027 { background: var(--y2027); }
+
+    .count-pill {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--paper);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Name input */
+    .field-label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .name-input {
+      width: 100%;
+      font: inherit;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 15px;
+      outline: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .name-input:focus {
+      background: #fff;
+      border-color: var(--line-focus);
+    }
+
+    /* Item rows */
+    .items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--paper);
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 10px 12px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .item-row:focus-within {
+      background: #fff;
+      border-color: var(--line-focus);
+    }
+    .sheet-2027 .item-row:focus-within {
+      border-color: var(--y2027);
+    }
+    .num {
+      flex: 0 0 24px;
+      height: 24px;
+      margin-top: 2px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .sheet-2026 .num {
+      background: var(--y2026-soft);
+      color: var(--y2026);
+    }
+    .sheet-2027 .num {
+      background: var(--y2027-soft);
+      color: var(--y2027);
+    }
+    .item-input {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      font-size: 15px;
+      line-height: 1.48;
+      color: var(--ink);
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 2px 0;
+      overflow: hidden;
+    }
+    .item-input::placeholder {
+      color: #a99f93;
+    }
+    .rm-btn {
+      flex: 0 0 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: #aba195;
+      font-size: 18px;
+      line-height: 1;
+      border-radius: 8px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .rm-btn:hover, .rm-btn:active {
+      background: rgba(42, 37, 32, 0.06);
+      color: var(--ink);
+    }
+
+    .add-btn {
+      margin-top: 12px;
+      width: 100%;
+      min-height: 44px;
+      border: 1px dashed #d3c9b9;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .add-btn:hover, .add-btn:active {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: #bcae99;
+    }
+    .add-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .memo-input {
+      width: 100%;
+      min-height: 76px;
+      font: inherit;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      outline: none;
+      resize: vertical;
+    }
+    .memo-input:focus {
+      background: #fff;
+      border-color: var(--y2027);
+    }
+
+    /* Action buttons */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .btn {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 16px;
+      font: inherit;
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary {
+      background: var(--ink);
+      color: #fffdf9;
+      box-shadow: 0 8px 22px rgba(42, 37, 32, 0.16);
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-soft {
+      background: var(--sheet);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      min-height: 48px;
+      font-size: 14.5px;
+      font-weight: 500;
+    }
+
+    /* Preview modal/section */
+    .preview-wrap {
+      display: none;
+      margin-top: 20px;
+    }
+    .preview-wrap.show {
+      display: block;
+    }
+    .canvas-box {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: var(--sheet);
+      margin-bottom: 12px;
+    }
+    canvas#cardCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .text-preview {
+      display: none;
+      margin-top: 12px;
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      white-space: pre-wrap;
+      user-select: text;
+      -webkit-user-select: text;
+      word-break: break-word;
+    }
+    .text-preview.show {
+      display: block;
+    }
+    .hint {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #fffdf9;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      z-index: 99;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 12px;
+      color: #9e9487;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="stamp">2026 → 2027</div>
+      <h1>올 한 해를 돌아보며,<br />새해의 바람을 적어요</h1>
+      <p class="subtitle">가볍게 5개씩, 더 적고 싶으면 최대 10개까지.</p>
+    </header>
+
+    <div class="privacy-note">
+      <span>🔒</span>
+      <span>적은 내용은 <strong>내 폰에만</strong> 저장돼요. 완성 후 카드나 문구로 1:1 공유하세요.</span>
+    </div>
+
+    <section class="sheet">
+      <label class="field-label" for="authorName">내 이름 (또는 별명)</label>
+      <input id="authorName" class="name-input" type="text" maxlength="20" placeholder="예: 민희" autocomplete="off" />
+    </section>
+
+    <section class="sheet sheet-2026">
+      <div class="sheet-head">
+        <h2 class="sheet-title"><span class="dot dot-2026"></span>2026년을 돌아보며</h2>
+        <span class="count-pill" id="count2026">0 / 5</span>
+      </div>
+      <div class="items" id="list2026"></div>
+      <button type="button" class="add-btn" id="add2026">+ 하나 더 적기 (최대 10개)</button>
+    </section>
+
+    <section class="sheet sheet-2027">
+      <div class="sheet-head">
+        <h2 class="sheet-title"><span class="dot dot-2027"></span>2027년 목표 · 바람</h2>
+        <span class="count-pill" id="count2027">0 / 5</span>
+      </div>
+      <div class="items" id="list2027"></div>
+      <button type="button" class="add-btn" id="add2027">+ 하나 더 적기 (최대 10개)</button>
+    </section>
+
+    <section class="sheet">
+      <label class="field-label" for="closingNote">나에게 남기는 한 마디 (선택)</label>
+      <textarea id="closingNote" class="memo-input" maxlength="160" placeholder="예: 2026년 정말 애썼어. 2027년엔 조금 더 내 속도로!"></textarea>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="makeCardBtn">예쁜 카드 만들기</button>
+      <div class="btn-row">
+        <button type="button" class="btn btn-soft" id="copyTextBtn">카톡용 텍스트 복사</button>
+        <button type="button" class="btn btn-soft" id="resetBtn">처음부터 다시 쓰기</button>
+      </div>
+    </div>
+
+    <div class="text-preview" id="textPreview" aria-label="복사용 텍스트"></div>
+
+    <section class="preview-wrap" id="previewWrap">
+      <div class="canvas-box">
+        <canvas id="cardCanvas" width="1080" height="1440"></canvas>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="downloadBtn" style="min-height:48px;font-size:14.5px;">이미지 저장</button>
+        <button type="button" class="btn btn-soft" id="shareBtn">바로 공유하기</button>
+      </div>
+      <p class="hint">저장한 카드는 카톡 1:1 채팅으로 보내 서로 나눠 보세요.</p>
+    </section>
+
+    <footer>다른 사람에게 보이지 않는 1:1 연말 기록장</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const MIN_ITEMS = 5;
+    const MAX_ITEMS = 10;
+    const STORAGE_KEY = 'year_reflect_2026_2027_v1';
+
+    const placeholders2026 = [
+      '올해 가장 잘했다고 생각하는 일',
+      '마음이 따뜻해졌던 순간',
+      '힘들었지만 버텨낸 일',
+      '새롭게 배웠거나 시작한 것',
+      '고마웠던 사람이나 일',
+      '가장 많이 웃었던 기억',
+      '내려놓을 수 있었던 걱정',
+      '뜻밖에 기뻤던 소식',
+      '작은 습관으로 남긴 것',
+      '올해의 나에게 칭찬하고 싶은 점'
+    ];
+
+    const placeholders2027 = [
+      '올해 꼭 이뤄 보고 싶은 일',
+      '건강과 컨디션을 위해 지킬 것',
+      '소중한 사람들과 하고 싶은 일',
+      '배우거나 도전해 보고 싶은 것',
+      '올해 더 자주 느끼고 싶은 마음',
+      '줄이거나 비워 보고 싶은 것',
+      '일·돈·커리어의 작은 목표',
+      '가보고 싶은 곳이나 경험',
+      '매일 10분이라도 챙길 루틴',
+      '2027년 말에 웃으며 기억할 장면'
+    ];
+
+    function defaultState() {
+      return {
+        name: '',
+        closing: '',
+        y2026: Array(MIN_ITEMS).fill(''),
+        y2027: Array(MIN_ITEMS).fill('')
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          name: typeof parsed.name === 'string' ? parsed.name : '',
+          closing: typeof parsed.closing === 'string' ? parsed.closing : '',
+          y2026: Array.isArray(parsed.y2026) && parsed.y2026.length >= 1
+            ? parsed.y2026.slice(0, MAX_ITEMS).map(x => String(x || ''))
+            : Array(MIN_ITEMS).fill(''),
+          y2027: Array.isArray(parsed.y2027) && parsed.y2027.length >= 1
+            ? parsed.y2027.slice(0, MAX_ITEMS).map(x => String(x || ''))
+            : Array(MIN_ITEMS).fill('')
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let saveTimer = null;
+
+    function saveState() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }, 120);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function autoGrow(ta) {
+      ta.style.height = 'auto';
+      ta.style.height = Math.max(26, ta.scrollHeight) + 'px';
+    }
+
+    function updateCounts() {
+      const f26 = state.y2026.filter(s => s.trim()).length;
+      const f27 = state.y2027.filter(s => s.trim()).length;
+      document.getElementById('count2026').textContent = `${f26} / ${state.y2026.length}`;
+      document.getElementById('count2027').textContent = `${f27} / ${state.y2027.length}`;
+      document.getElementById('add2026').disabled = state.y2026.length >= MAX_ITEMS;
+      document.getElementById('add2027').disabled = state.y2027.length >= MAX_ITEMS;
+    }
+
+    function renderList(kind) {
+      const container = document.getElementById(kind === 'y2026' ? 'list2026' : 'list2027');
+      const placeholders = kind === 'y2026' ? placeholders2026 : placeholders2027;
+      container.innerHTML = '';
+
+      state[kind].forEach((val, idx) => {
+        const row = document.createElement('div');
+        row.className = 'item-row';
+
+        const num = document.createElement('span');
+        num.className = 'num';
+        num.textContent = String(idx + 1);
+
+        const ta = document.createElement('textarea');
+        ta.className = 'item-input';
+        ta.rows = 1;
+        ta.maxLength = 120;
+        ta.value = val;
+        ta.placeholder = placeholders[idx] || '한 줄로 가볍게 적어 보세요';
+        ta.addEventListener('input', () => {
+          state[kind][idx] = ta.value;
+          autoGrow(ta);
+          updateCounts();
+          saveState();
+        });
+
+        row.appendChild(num);
+        row.appendChild(ta);
+
+        if (state[kind].length > MIN_ITEMS) {
+          const rm = document.createElement('button');
+          rm.type = 'button';
+          rm.className = 'rm-btn';
+          rm.title = '삭제';
+          rm.textContent = '×';
+          rm.addEventListener('click', () => {
+            state[kind].splice(idx, 1);
+            renderList(kind);
+            updateCounts();
+            saveState();
+          });
+          row.appendChild(rm);
+        }
+
+        container.appendChild(row);
+        requestAnimationFrame(() => autoGrow(ta));
+      });
+    }
+
+    document.getElementById('add2026').addEventListener('click', () => {
+      if (state.y2026.length >= MAX_ITEMS) return;
+      state.y2026.push('');
+      renderList('y2026');
+      updateCounts();
+      saveState();
+      const inputs = document.querySelectorAll('#list2026 textarea');
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    });
+
+    document.getElementById('add2027').addEventListener('click', () => {
+      if (state.y2027.length >= MAX_ITEMS) return;
+      state.y2027.push('');
+      renderList('y2027');
+      updateCounts();
+      saveState();
+      const inputs = document.querySelectorAll('#list2027 textarea');
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    });
+
+    const nameEl = document.getElementById('authorName');
+    const closingEl = document.getElementById('closingNote');
+    nameEl.value = state.name;
+    closingEl.value = state.closing;
+
+    nameEl.addEventListener('input', () => { state.name = nameEl.value; saveState(); });
+    closingEl.addEventListener('input', () => { state.closing = closingEl.value; saveState(); });
+
+    function cleanList(arr) {
+      return arr.map(s => s.trim()).filter(Boolean);
+    }
+
+    function buildText() {
+      const name = state.name.trim() || '나';
+      const l26 = cleanList(state.y2026);
+      const l27 = cleanList(state.y2027);
+      const lines = [`[${name}의 2026 회고 & 2027 목표]`, ''];
+      lines.push('● 2026년을 돌아보며');
+      if (l26.length) l26.forEach((t, i) => lines.push(`${i + 1}. ${t}`));
+      else lines.push('(아직 비어 있어요)');
+      lines.push('');
+      lines.push('● 2027년 목표 · 바람');
+      if (l27.length) l27.forEach((t, i) => lines.push(`${i + 1}. ${t}`));
+      else lines.push('(아직 비어 있어요)');
+      if (state.closing.trim()) {
+        lines.push('');
+        lines.push(`— "${state.closing.trim()}"`);
+      }
+      return lines.join('\n');
+    }
+
+    document.getElementById('copyTextBtn').addEventListener('click', async () => {
+      const text = buildText();
+      const box = document.getElementById('textPreview');
+      box.textContent = text;
+      box.classList.add('show');
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch {}
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch {}
+      }
+      if (copied) {
+        showToast('카톡용 텍스트를 복사했어요!');
+      } else {
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        showToast('아래 문구를 길게 눌러 복사해 주세요!');
+      }
+    });
+
+    let resetArmed = false;
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      const btn = document.getElementById('resetBtn');
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = '한 번 더 누르면 초기화';
+        setTimeout(() => {
+          resetArmed = false;
+          btn.textContent = '처음부터 다시 쓰기';
+        }, 3000);
+        return;
+      }
+      state = defaultState();
+      nameEl.value = '';
+      closingEl.value = '';
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      renderList('y2026');
+      renderList('y2027');
+      updateCounts();
+      document.getElementById('previewWrap').classList.remove('show');
+      document.getElementById('textPreview').classList.remove('show');
+      resetArmed = false;
+      btn.textContent = '처음부터 다시 쓰기';
+      showToast('새로 쓸 수 있게 비웠어요');
+    });
+
+    // Canvas card renderer (dynamic height so up to 10+10 items always fit beautifully)
+    function wrapText(ctx, text, maxWidth) {
+      const chars = Array.from(text);
+      const lines = [];
+      let line = '';
+      for (const ch of chars) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = ch;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawCard() {
+      const canvas = document.getElementById('cardCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1080;
+      const padX = 96;
+      const innerW = W - padX * 2;
+      const name = state.name.trim() || '나';
+      const l26 = cleanList(state.y2026);
+      const l27 = cleanList(state.y2027);
+      const closing = state.closing.trim();
+
+      const itemFont = '400 32px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
+      const itemLineH = 48;
+
+      // Measure height first
+      ctx.font = itemFont;
+      const measureSection = (list) => {
+        if (!list.length) return itemLineH + 18;
+        let h = 0;
+        list.forEach(t => {
+          const lines = wrapText(ctx, t, innerW - 110);
+          h += lines.length * itemLineH + 20;
+        });
+        return h;
+      };
+
+      const closingLines = closing ? wrapText(ctx, `"${closing}"`, innerW - 80) : [];
+      const h26 = measureSection(l26);
+      const h27 = measureSection(l27);
+      const totalH = Math.max(
+        1350,
+        290 + 110 + h26 + 70 + 110 + h27 + (closingLines.length ? 90 + closingLines.length * 46 + 70 : 0) + 120
+      );
+
+      canvas.width = W;
+      canvas.height = totalH;
+
+      // Background linen paper
+      ctx.fillStyle = '#f7f3ec';
+      ctx.fillRect(0, 0, W, totalH);
+
+      // Soft ambient tint
+      const g1 = ctx.createRadialGradient(140, 120, 20, 140, 120, 520);
+      g1.addColorStop(0, 'rgba(184, 107, 75, 0.10)');
+      g1.addColorStop(1, 'rgba(184, 107, 75, 0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, totalH);
+
+      const g2 = ctx.createRadialGradient(W - 120, totalH - 120, 20, W - 120, totalH - 120, 560);
+      g2.addColorStop(0, 'rgba(78, 110, 94, 0.11)');
+      g2.addColorStop(1, 'rgba(78, 110, 94, 0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, W, totalH);
+
+      // Outer thin frame
+      ctx.strokeStyle = '#dfd6c8';
+      ctx.lineWidth = 2;
+      drawRoundRect(ctx, 48, 48, W - 96, totalH - 96, 36);
+      ctx.stroke();
+
+      // Header
+      let y = 136;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#786e63';
+      ctx.font = '500 24px Pretendard, -apple-system, sans-serif';
+      ctx.fillText('2026  →  2027', W / 2, y);
+
+      y += 66;
+      ctx.fillStyle = '#2a2520';
+      ctx.font = '600 50px Hahmlet, Pretendard, Georgia, serif';
+      ctx.fillText(`${name}의 연말 기록`, W / 2, y);
+
+      y += 58;
+      ctx.strokeStyle = '#e2d9cb';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 48, y);
+      ctx.lineTo(W / 2 + 48, y);
+      ctx.stroke();
+
+      y += 64;
+      ctx.textAlign = 'left';
+
+      const drawSection = (title, color, softColor, list) => {
+        // Section header
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(padX + 10, y - 10, 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#2a2520';
+        ctx.font = '600 34px Hahmlet, Pretendard, Georgia, serif';
+        ctx.fillText(title, padX + 36, y);
+
+        y += 42;
+
+        // Card container
+        const cardH = (list.length
+          ? list.reduce((sum, t) => {
+              ctx.font = itemFont;
+              return sum + wrapText(ctx, t, innerW - 110).length * itemLineH + 20;
+            }, 0)
+          : itemLineH + 18) + 32;
+
+        ctx.fillStyle = '#fffdf9';
+        drawRoundRect(ctx, padX, y, innerW, cardH, 26);
+        ctx.fill();
+        ctx.strokeStyle = '#e6dfd3';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        let iy = y + 36;
+        if (!list.length) {
+          ctx.fillStyle = '#a99f93';
+          ctx.font = itemFont;
+          ctx.fillText('아직 비어 있어요', padX + 36, iy + 24);
+        } else {
+          list.forEach((t, idx) => {
+            ctx.fillStyle = softColor;
+            drawRoundRect(ctx, padX + 28, iy - 2, 36, 36, 10);
+            ctx.fill();
+
+            ctx.fillStyle = color;
+            ctx.font = '600 21px Pretendard, -apple-system, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(String(idx + 1), padX + 46, iy + 23);
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#2a2520';
+            ctx.font = itemFont;
+            const lines = wrapText(ctx, t, innerW - 110);
+            lines.forEach((ln, li) => {
+              ctx.fillText(ln, padX + 82, iy + 26 + li * itemLineH);
+            });
+            iy += lines.length * itemLineH + 20;
+          });
+        }
+        y += cardH + 54;
+      };
+
+      drawSection('2026년을 돌아보며', '#b86b4b', '#f5ebe6', l26);
+      drawSection('2027년 목표 · 바람', '#4e6e5e', '#e9f0ec', l27);
+
+      if (closingLines.length) {
+        const ch = closingLines.length * 46 + 52;
+        ctx.fillStyle = '#efe9df';
+        drawRoundRect(ctx, padX, y, innerW, ch, 22);
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#4a4138';
+        ctx.font = '500 28px Hahmlet, Pretendard, Georgia, serif';
+        closingLines.forEach((ln, i) => {
+          ctx.fillText(ln, W / 2, y + 48 + i * 46);
+        });
+        y += ch + 36;
+      }
+
+      // Footer
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#9e9487';
+      ctx.font = '400 22px Pretendard, -apple-system, sans-serif';
+      ctx.fillText('2026.12.31 · 한 해를 마무리하며', W / 2, totalH - 86);
+    }
+
+    document.getElementById('makeCardBtn').addEventListener('click', () => {
+      const l26 = cleanList(state.y2026);
+      const l27 = cleanList(state.y2027);
+      if (!l26.length && !l27.length) {
+        showToast('적어도 한 줄은 먼저 적어 주세요!');
+        return;
+      }
+      drawCard();
+      const wrap = document.getElementById('previewWrap');
+      wrap.classList.add('show');
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('카드가 완성됐어요!');
+    });
+
+    function getCardBlob() {
+      return new Promise(resolve => {
+        document.getElementById('cardCanvas').toBlob(blob => resolve(blob), 'image/png');
+      });
+    }
+
+    document.getElementById('downloadBtn').addEventListener('click', async () => {
+      const blob = await getCardBlob();
+      if (!blob) return;
+      const safeName = (state.name.trim() || '나').replace(/[^\w가-힣-]/g, '');
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `2026-2027-${safeName}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('이미지를 저장했어요!');
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const blob = await getCardBlob();
+      if (!blob) return;
+      const safeName = (state.name.trim() || '나').replace(/[^\w가-힣-]/g, '');
+      const file = new File([blob], `2026-2027-${safeName}.png`, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: '2026 회고 · 2027 목표'
+          });
+          return;
+        } catch {}
+      }
+      showToast('이미지 저장 버튼을 눌러 카톡으로 보내 주세요!');
+    });
+
+    renderList('y2026');
+    renderList('y2027');
+    updateCounts();
+  </script>
+</body>
+</html>
