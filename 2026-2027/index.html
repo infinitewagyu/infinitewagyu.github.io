@@ -5,17 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>2026 회고 · 2027 목표</title>
   <meta property="og:title" content="2026을 돌아보며, 2027을 그리며" />
-  <meta property="og:description" content="5개씩 가볍게 (최대 10개까지) 적고 예쁜 카드로 남겨 보세요." />
+  <meta property="og:description" content="잘한 일·아쉬운 일, 일·개인 목표를 나눠 가볍게 적고 예쁜 카드로 남겨 보세요." />
   <meta name="theme-color" content="#f7f3ec" />
   <style>
     /*
       Design concept (own-look):
-      Three possible objects: (1) linen New Year postcard in warm cream & charcoal ink,
-      (2) midnight sparkler chalkboard, (3) botanical glass greenhouse journal.
-      Chosen: (1) Linen New Year postcard — warm sunlit cream paper (#f7f3ec),
-      deep espresso ink (#2a2520), muted terracotta accent (#b86b4b) for 2026 warmth
-      and calm sage (#537062) for 2027 fresh start. Ultra simple, airy, quiet,
-      zero clutter — feels like writing 5 honest lines on thick stationery on Dec 31.
+      Linen New Year postcard — warm sunlit cream paper (#f7f3ec), espresso ink (#2a2520),
+      soft terracotta (#b86b4b) for 2026 well-done, muted amber-slate (#8a7968) for 2026 regrets,
+      deep sage (#4e6e5e) for 2027 work goals, and dusk blue-slate (#4f6478) for 2027 personal life.
+      Ultra simple, airy, quiet, zero clutter — feels like writing on thick stationery on Dec 31.
     */
     :root {
       --paper: #f7f3ec;
@@ -23,11 +21,14 @@
       --ink: #2a2520;
       --muted: #786e63;
       --line: #e6dfd3;
-      --line-focus: #b86b4b;
-      --y2026: #b86b4b;
-      --y2026-soft: #f5ebe6;
-      --y2027: #4e6e5e;
-      --y2027-soft: #e9f0ec;
+      --good: #b86b4b;
+      --good-soft: #f5ebe6;
+      --regret: #8c7865;
+      --regret-soft: #f1ece6;
+      --work: #4e6e5e;
+      --work-soft: #e9f0ec;
+      --life: #4f6478;
+      --life-soft: #ebf0f4;
       --shadow: 0 12px 34px rgba(42, 37, 32, 0.06);
       --radius: 22px;
     }
@@ -57,10 +58,9 @@
       margin: 0 auto;
     }
 
-    /* Header */
     header {
       text-align: center;
-      padding: 12px 8px 26px;
+      padding: 12px 8px 24px;
     }
     .stamp {
       display: inline-block;
@@ -70,7 +70,7 @@
       font-size: 12px;
       letter-spacing: 0.04em;
       color: var(--muted);
-      background: rgba(255, 253, 249, 0.7);
+      background: rgba(255, 253, 249, 0.72);
       margin-bottom: 14px;
     }
     h1 {
@@ -87,7 +87,6 @@
       font-size: 14.5px;
     }
 
-    /* Privacy promise */
     .privacy-note {
       display: flex;
       align-items: center;
@@ -103,27 +102,49 @@
       text-align: center;
     }
 
-    /* Sheet cards */
+    .year-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 26px 4px 12px;
+      font-family: "Hahmlet", "Pretendard", Georgia, serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .year-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    .year-divider .year-sub {
+      font-family: "Pretendard", sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
     .sheet {
       background: var(--sheet);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 22px 20px;
-      margin-bottom: 16px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
 
     .sheet-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .sheet-title {
       margin: 0;
       font-family: "Hahmlet", "Pretendard", Georgia, serif;
-      font-size: 19px;
+      font-size: 17.5px;
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -135,8 +156,10 @@
       border-radius: 50%;
       flex: 0 0 auto;
     }
-    .dot-2026 { background: var(--y2026); }
-    .dot-2027 { background: var(--y2027); }
+    .dot-good { background: var(--good); }
+    .dot-regret { background: var(--regret); }
+    .dot-work { background: var(--work); }
+    .dot-life { background: var(--life); }
 
     .count-pill {
       font-size: 12px;
@@ -148,7 +171,6 @@
       white-space: nowrap;
     }
 
-    /* Name input */
     .field-label {
       display: block;
       font-size: 13px;
@@ -169,14 +191,13 @@
     }
     .name-input:focus {
       background: #fff;
-      border-color: var(--line-focus);
+      border-color: var(--good);
     }
 
-    /* Item rows */
     .items {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .item-row {
       display: flex;
@@ -188,32 +209,28 @@
       padding: 10px 12px;
       transition: border-color 0.18s ease, background 0.18s ease;
     }
-    .item-row:focus-within {
-      background: #fff;
-      border-color: var(--line-focus);
-    }
-    .sheet-2027 .item-row:focus-within {
-      border-color: var(--y2027);
-    }
+    .item-row:focus-within { background: #fff; }
+    .sec-good .item-row:focus-within { border-color: var(--good); }
+    .sec-regret .item-row:focus-within { border-color: var(--regret); }
+    .sec-work .item-row:focus-within { border-color: var(--work); }
+    .sec-life .item-row:focus-within { border-color: var(--life); }
+
     .num {
-      flex: 0 0 24px;
-      height: 24px;
+      flex: 0 0 23px;
+      height: 23px;
       margin-top: 2px;
-      border-radius: 8px;
+      border-radius: 7px;
       display: grid;
       place-items: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
-    .sheet-2026 .num {
-      background: var(--y2026-soft);
-      color: var(--y2026);
-    }
-    .sheet-2027 .num {
-      background: var(--y2027-soft);
-      color: var(--y2027);
-    }
+    .sec-good .num { background: var(--good-soft); color: var(--good); }
+    .sec-regret .num { background: var(--regret-soft); color: var(--regret); }
+    .sec-work .num { background: var(--work-soft); color: var(--work); }
+    .sec-life .num { background: var(--life-soft); color: var(--life); }
+
     .item-input {
       flex: 1;
       min-width: 0;
@@ -228,9 +245,8 @@
       padding: 2px 0;
       overflow: hidden;
     }
-    .item-input::placeholder {
-      color: #a99f93;
-    }
+    .item-input::placeholder { color: #a99f93; }
+
     .rm-btn {
       flex: 0 0 28px;
       height: 28px;
@@ -250,15 +266,15 @@
     }
 
     .add-btn {
-      margin-top: 12px;
+      margin-top: 11px;
       width: 100%;
       min-height: 44px;
       border: 1px dashed #d3c9b9;
       background: transparent;
       color: var(--muted);
       font: inherit;
-      font-size: 14px;
-      border-radius: 14px;
+      font-size: 13.5px;
+      border-radius: 13px;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
@@ -288,15 +304,14 @@
     }
     .memo-input:focus {
       background: #fff;
-      border-color: var(--y2027);
+      border-color: var(--work);
     }
 
-    /* Action buttons */
     .actions {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 6px;
+      margin-top: 10px;
     }
     .btn {
       width: 100%;
@@ -329,14 +344,29 @@
       font-weight: 500;
     }
 
-    /* Preview modal/section */
+    .text-preview {
+      display: none;
+      margin-top: 12px;
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--ink);
+      white-space: pre-wrap;
+      user-select: text;
+      -webkit-user-select: text;
+      word-break: break-word;
+    }
+    .text-preview.show { display: block; }
+
     .preview-wrap {
       display: none;
       margin-top: 20px;
     }
-    .preview-wrap.show {
-      display: block;
-    }
+    .preview-wrap.show { display: block; }
+
     .canvas-box {
       border-radius: 18px;
       overflow: hidden;
@@ -349,24 +379,6 @@
       display: block;
       width: 100%;
       height: auto;
-    }
-    .text-preview {
-      display: none;
-      margin-top: 12px;
-      background: var(--sheet);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px 16px;
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--ink);
-      white-space: pre-wrap;
-      user-select: text;
-      -webkit-user-select: text;
-      word-break: break-word;
-    }
-    .text-preview.show {
-      display: block;
     }
     .hint {
       text-align: center;
@@ -409,7 +421,7 @@
     <header>
       <div class="stamp">2026 → 2027</div>
       <h1>올 한 해를 돌아보며,<br />새해의 바람을 적어요</h1>
-      <p class="subtitle">가볍게 5개씩, 더 적고 싶으면 최대 10개까지.</p>
+      <p class="subtitle">각 영역 3개씩 가볍게, 최대 5개까지 (총 6~10개).</p>
     </header>
 
     <div class="privacy-note">
@@ -422,27 +434,55 @@
       <input id="authorName" class="name-input" type="text" maxlength="20" placeholder="예: 민희" autocomplete="off" />
     </section>
 
-    <section class="sheet sheet-2026">
+    <div class="year-divider">
+      <span>2026년 돌아보기</span>
+      <span class="year-sub" id="sum2026"></span>
+    </div>
+
+    <section class="sheet sec-good">
       <div class="sheet-head">
-        <h2 class="sheet-title"><span class="dot dot-2026"></span>2026년을 돌아보며</h2>
-        <span class="count-pill" id="count2026">0 / 5</span>
+        <h2 class="sheet-title"><span class="dot dot-good"></span>잘한 일</h2>
+        <span class="count-pill" id="count-good">0 / 3</span>
       </div>
-      <div class="items" id="list2026"></div>
-      <button type="button" class="add-btn" id="add2026">+ 하나 더 적기 (최대 10개)</button>
+      <div class="items" id="list-good"></div>
+      <button type="button" class="add-btn" id="add-good">+ 하나 더 적기 (최대 5개)</button>
     </section>
 
-    <section class="sheet sheet-2027">
+    <section class="sheet sec-regret">
       <div class="sheet-head">
-        <h2 class="sheet-title"><span class="dot dot-2027"></span>2027년 목표 · 바람</h2>
-        <span class="count-pill" id="count2027">0 / 5</span>
+        <h2 class="sheet-title"><span class="dot dot-regret"></span>아쉬운 일</h2>
+        <span class="count-pill" id="count-regret">0 / 3</span>
       </div>
-      <div class="items" id="list2027"></div>
-      <button type="button" class="add-btn" id="add2027">+ 하나 더 적기 (최대 10개)</button>
+      <div class="items" id="list-regret"></div>
+      <button type="button" class="add-btn" id="add-regret">+ 하나 더 적기 (최대 5개)</button>
     </section>
 
-    <section class="sheet">
+    <div class="year-divider">
+      <span>2027년 목표</span>
+      <span class="year-sub" id="sum2027"></span>
+    </div>
+
+    <section class="sheet sec-work">
+      <div class="sheet-head">
+        <h2 class="sheet-title"><span class="dot dot-work"></span>일 · 커리어</h2>
+        <span class="count-pill" id="count-work">0 / 3</span>
+      </div>
+      <div class="items" id="list-work"></div>
+      <button type="button" class="add-btn" id="add-work">+ 하나 더 적기 (최대 5개)</button>
+    </section>
+
+    <section class="sheet sec-life">
+      <div class="sheet-head">
+        <h2 class="sheet-title"><span class="dot dot-life"></span>개인 · 삶</h2>
+        <span class="count-pill" id="count-life">0 / 3</span>
+      </div>
+      <div class="items" id="list-life"></div>
+      <button type="button" class="add-btn" id="add-life">+ 하나 더 적기 (최대 5개)</button>
+    </section>
+
+    <section class="sheet" style="margin-top:18px;">
       <label class="field-label" for="closingNote">나에게 남기는 한 마디 (선택)</label>
-      <textarea id="closingNote" class="memo-input" maxlength="160" placeholder="예: 2026년 정말 애썼어. 2027년엔 조금 더 내 속도로!"></textarea>
+      <textarea id="closingNote" class="memo-input" maxlength="160" placeholder="예: 2026년 정말 애썼어. 2027년엔 내 속도로 가보자!"></textarea>
     </section>
 
     <div class="actions">
@@ -457,7 +497,7 @@
 
     <section class="preview-wrap" id="previewWrap">
       <div class="canvas-box">
-        <canvas id="cardCanvas" width="1080" height="1440"></canvas>
+        <canvas id="cardCanvas" width="1080" height="1600"></canvas>
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-primary" id="downloadBtn" style="min-height:48px;font-size:14.5px;">이미지 저장</button>
@@ -472,42 +512,77 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const MIN_ITEMS = 5;
-    const MAX_ITEMS = 10;
-    const STORAGE_KEY = 'year_reflect_2026_2027_v1';
+    const MIN_ITEMS = 3;
+    const MAX_ITEMS = 5;
+    const STORAGE_KEY = 'year_reflect_2026_2027_v2';
 
-    const placeholders2026 = [
-      '올해 가장 잘했다고 생각하는 일',
-      '마음이 따뜻해졌던 순간',
-      '힘들었지만 버텨낸 일',
-      '새롭게 배웠거나 시작한 것',
-      '고마웠던 사람이나 일',
-      '가장 많이 웃었던 기억',
-      '내려놓을 수 있었던 걱정',
-      '뜻밖에 기뻤던 소식',
-      '작은 습관으로 남긴 것',
-      '올해의 나에게 칭찬하고 싶은 점'
-    ];
-
-    const placeholders2027 = [
-      '올해 꼭 이뤄 보고 싶은 일',
-      '건강과 컨디션을 위해 지킬 것',
-      '소중한 사람들과 하고 싶은 일',
-      '배우거나 도전해 보고 싶은 것',
-      '올해 더 자주 느끼고 싶은 마음',
-      '줄이거나 비워 보고 싶은 것',
-      '일·돈·커리어의 작은 목표',
-      '가보고 싶은 곳이나 경험',
-      '매일 10분이라도 챙길 루틴',
-      '2027년 말에 웃으며 기억할 장면'
+    const SECTIONS = [
+      {
+        key: 'good',
+        group: '2026',
+        title: '잘한 일',
+        color: '#b86b4b',
+        soft: '#f5ebe6',
+        placeholders: [
+          '올해 가장 뿌듯했던 성과나 선택',
+          '끝까지 해내서 스스로 칭찬하고 싶은 일',
+          '새롭게 시작했거나 배운 것',
+          '주변에 따뜻하게 마음을 나눈 일',
+          '작은 습관으로 잘 지켜낸 것'
+        ]
+      },
+      {
+        key: 'regret',
+        group: '2026',
+        title: '아쉬운 일',
+        color: '#8c7865',
+        soft: '#f1ece6',
+        placeholders: [
+          '미루다가 놓쳐서 아쉬웠던 일',
+          '조금 덜 신경 써서 아쉬운 부분',
+          '마음에 걸렸던 관계나 순간',
+          '건강·컨디션에서 아쉬웠던 점',
+          '2027년엔 다르게 해보고 싶은 것'
+        ]
+      },
+      {
+        key: 'work',
+        group: '2027',
+        title: '일 · 커리어',
+        color: '#4e6e5e',
+        soft: '#e9f0ec',
+        placeholders: [
+          '올해 일에서 꼭 이루고 싶은 목표',
+          '키우고 싶은 역량이나 프로젝트',
+          '수입·재무·사이드잡 목표',
+          '함께 일하는 사람들과 만들고 싶은 분위기',
+          '줄이거나 내려놓을 일 욕심'
+        ]
+      },
+      {
+        key: 'life',
+        group: '2027',
+        title: '개인 · 삶',
+        color: '#4f6478',
+        soft: '#ebf0f4',
+        placeholders: [
+          '건강·운동·수면에서 지킬 약속',
+          '가족·소중한 사람들과 하고 싶은 일',
+          '나를 즐겁게 해줄 취미·휴식',
+          '가보고 싶은 곳이나 새로운 경험',
+          '올해 더 자주 느끼고 싶은 마음'
+        ]
+      }
     ];
 
     function defaultState() {
       return {
         name: '',
         closing: '',
-        y2026: Array(MIN_ITEMS).fill(''),
-        y2027: Array(MIN_ITEMS).fill('')
+        good: Array(MIN_ITEMS).fill(''),
+        regret: Array(MIN_ITEMS).fill(''),
+        work: Array(MIN_ITEMS).fill(''),
+        life: Array(MIN_ITEMS).fill('')
       };
     }
 
@@ -515,17 +590,16 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        return {
-          name: typeof parsed.name === 'string' ? parsed.name : '',
-          closing: typeof parsed.closing === 'string' ? parsed.closing : '',
-          y2026: Array.isArray(parsed.y2026) && parsed.y2026.length >= 1
-            ? parsed.y2026.slice(0, MAX_ITEMS).map(x => String(x || ''))
-            : Array(MIN_ITEMS).fill(''),
-          y2027: Array.isArray(parsed.y2027) && parsed.y2027.length >= 1
-            ? parsed.y2027.slice(0, MAX_ITEMS).map(x => String(x || ''))
-            : Array(MIN_ITEMS).fill('')
-        };
+        const p = JSON.parse(raw);
+        const s = defaultState();
+        if (typeof p.name === 'string') s.name = p.name;
+        if (typeof p.closing === 'string') s.closing = p.closing;
+        SECTIONS.forEach(({ key }) => {
+          if (Array.isArray(p[key]) && p[key].length >= 1) {
+            s[key] = p[key].slice(0, MAX_ITEMS).map(x => String(x || ''));
+          }
+        });
+        return s;
       } catch {
         return defaultState();
       }
@@ -555,20 +629,22 @@
     }
 
     function updateCounts() {
-      const f26 = state.y2026.filter(s => s.trim()).length;
-      const f27 = state.y2027.filter(s => s.trim()).length;
-      document.getElementById('count2026').textContent = `${f26} / ${state.y2026.length}`;
-      document.getElementById('count2027').textContent = `${f27} / ${state.y2027.length}`;
-      document.getElementById('add2026').disabled = state.y2026.length >= MAX_ITEMS;
-      document.getElementById('add2027').disabled = state.y2027.length >= MAX_ITEMS;
+      SECTIONS.forEach(({ key }) => {
+        const filled = state[key].filter(s => s.trim()).length;
+        document.getElementById(`count-${key}`).textContent = `${filled} / ${state[key].length}`;
+        document.getElementById(`add-${key}`).disabled = state[key].length >= MAX_ITEMS;
+      });
+      const n26 = state.good.filter(s => s.trim()).length + state.regret.filter(s => s.trim()).length;
+      const n27 = state.work.filter(s => s.trim()).length + state.life.filter(s => s.trim()).length;
+      document.getElementById('sum2026').textContent = `총 ${n26}개 작성`;
+      document.getElementById('sum2027').textContent = `총 ${n27}개 작성`;
     }
 
-    function renderList(kind) {
-      const container = document.getElementById(kind === 'y2026' ? 'list2026' : 'list2027');
-      const placeholders = kind === 'y2026' ? placeholders2026 : placeholders2027;
+    function renderSection(sec) {
+      const container = document.getElementById(`list-${sec.key}`);
       container.innerHTML = '';
 
-      state[kind].forEach((val, idx) => {
+      state[sec.key].forEach((val, idx) => {
         const row = document.createElement('div');
         row.className = 'item-row';
 
@@ -581,9 +657,9 @@
         ta.rows = 1;
         ta.maxLength = 120;
         ta.value = val;
-        ta.placeholder = placeholders[idx] || '한 줄로 가볍게 적어 보세요';
+        ta.placeholder = sec.placeholders[idx] || '한 줄로 가볍게 적어 보세요';
         ta.addEventListener('input', () => {
-          state[kind][idx] = ta.value;
+          state[sec.key][idx] = ta.value;
           autoGrow(ta);
           updateCounts();
           saveState();
@@ -592,15 +668,15 @@
         row.appendChild(num);
         row.appendChild(ta);
 
-        if (state[kind].length > MIN_ITEMS) {
+        if (state[sec.key].length > MIN_ITEMS) {
           const rm = document.createElement('button');
           rm.type = 'button';
           rm.className = 'rm-btn';
           rm.title = '삭제';
           rm.textContent = '×';
           rm.addEventListener('click', () => {
-            state[kind].splice(idx, 1);
-            renderList(kind);
+            state[sec.key].splice(idx, 1);
+            renderSection(sec);
             updateCounts();
             saveState();
           });
@@ -612,50 +688,46 @@
       });
     }
 
-    document.getElementById('add2026').addEventListener('click', () => {
-      if (state.y2026.length >= MAX_ITEMS) return;
-      state.y2026.push('');
-      renderList('y2026');
-      updateCounts();
-      saveState();
-      const inputs = document.querySelectorAll('#list2026 textarea');
-      if (inputs.length) inputs[inputs.length - 1].focus();
-    });
-
-    document.getElementById('add2027').addEventListener('click', () => {
-      if (state.y2027.length >= MAX_ITEMS) return;
-      state.y2027.push('');
-      renderList('y2027');
-      updateCounts();
-      saveState();
-      const inputs = document.querySelectorAll('#list2027 textarea');
-      if (inputs.length) inputs[inputs.length - 1].focus();
+    SECTIONS.forEach(sec => {
+      document.getElementById(`add-${sec.key}`).addEventListener('click', () => {
+        if (state[sec.key].length >= MAX_ITEMS) return;
+        state[sec.key].push('');
+        renderSection(sec);
+        updateCounts();
+        saveState();
+        const inputs = document.querySelectorAll(`#list-${sec.key} textarea`);
+        if (inputs.length) inputs[inputs.length - 1].focus();
+      });
     });
 
     const nameEl = document.getElementById('authorName');
     const closingEl = document.getElementById('closingNote');
     nameEl.value = state.name;
     closingEl.value = state.closing;
-
     nameEl.addEventListener('input', () => { state.name = nameEl.value; saveState(); });
     closingEl.addEventListener('input', () => { state.closing = closingEl.value; saveState(); });
 
-    function cleanList(arr) {
-      return arr.map(s => s.trim()).filter(Boolean);
-    }
+    function clean(arr) { return arr.map(s => s.trim()).filter(Boolean); }
 
     function buildText() {
       const name = state.name.trim() || '나';
-      const l26 = cleanList(state.y2026);
-      const l27 = cleanList(state.y2027);
       const lines = [`[${name}의 2026 회고 & 2027 목표]`, ''];
-      lines.push('● 2026년을 돌아보며');
-      if (l26.length) l26.forEach((t, i) => lines.push(`${i + 1}. ${t}`));
-      else lines.push('(아직 비어 있어요)');
+
+      const addGroup = (label, arr) => {
+        lines.push(`▸ ${label}`);
+        const c = clean(arr);
+        if (c.length) c.forEach((t, i) => lines.push(`  ${i + 1}. ${t}`));
+        else lines.push('  (비어 있어요)');
+      };
+
+      lines.push('● 2026년 돌아보기');
+      addGroup('잘한 일', state.good);
+      addGroup('아쉬운 일', state.regret);
       lines.push('');
-      lines.push('● 2027년 목표 · 바람');
-      if (l27.length) l27.forEach((t, i) => lines.push(`${i + 1}. ${t}`));
-      else lines.push('(아직 비어 있어요)');
+      lines.push('● 2027년 목표');
+      addGroup('일 · 커리어', state.work);
+      addGroup('개인 · 삶', state.life);
+
       if (state.closing.trim()) {
         lines.push('');
         lines.push(`— "${state.closing.trim()}"`);
@@ -711,8 +783,7 @@
       nameEl.value = '';
       closingEl.value = '';
       try { localStorage.removeItem(STORAGE_KEY); } catch {}
-      renderList('y2026');
-      renderList('y2027');
+      SECTIONS.forEach(renderSection);
       updateCounts();
       document.getElementById('previewWrap').classList.remove('show');
       document.getElementById('textPreview').classList.remove('show');
@@ -721,7 +792,6 @@
       showToast('새로 쓸 수 있게 비웠어요');
     });
 
-    // Canvas card renderer (dynamic height so up to 10+10 items always fit beautifully)
     function wrapText(ctx, text, maxWidth) {
       const chars = Array.from(text);
       const lines = [];
@@ -753,44 +823,36 @@
       const canvas = document.getElementById('cardCanvas');
       const ctx = canvas.getContext('2d');
       const W = 1080;
-      const padX = 96;
+      const padX = 88;
       const innerW = W - padX * 2;
       const name = state.name.trim() || '나';
-      const l26 = cleanList(state.y2026);
-      const l27 = cleanList(state.y2027);
       const closing = state.closing.trim();
 
-      const itemFont = '400 32px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
-      const itemLineH = 48;
+      const itemFont = '400 29px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
+      const itemLineH = 44;
 
-      // Measure height first
-      ctx.font = itemFont;
-      const measureSection = (list) => {
-        if (!list.length) return itemLineH + 18;
-        let h = 0;
-        list.forEach(t => {
-          const lines = wrapText(ctx, t, innerW - 110);
-          h += lines.length * itemLineH + 20;
-        });
-        return h;
+      const calcSecCardH = (list) => {
+        ctx.font = itemFont;
+        const bodyH = list.length
+          ? list.reduce((sum, t) => sum + wrapText(ctx, t, innerW - 108).length * itemLineH + 16, 0)
+          : itemLineH + 12;
+        return 84 + bodyH + 26;
       };
 
       const closingLines = closing ? wrapText(ctx, `"${closing}"`, innerW - 80) : [];
-      const h26 = measureSection(l26);
-      const h27 = measureSection(l27);
+      const h26 = calcSecCardH(clean(state.good)) + 20 + calcSecCardH(clean(state.regret));
+      const h27 = calcSecCardH(clean(state.work)) + 20 + calcSecCardH(clean(state.life));
       const totalH = Math.max(
-        1350,
-        290 + 110 + h26 + 70 + 110 + h27 + (closingLines.length ? 90 + closingLines.length * 46 + 70 : 0) + 120
+        1480,
+        290 + 70 + h26 + 86 + h27 + (closingLines.length ? 40 + closingLines.length * 44 + 68 : 0) + 120
       );
 
       canvas.width = W;
       canvas.height = totalH;
 
-      // Background linen paper
       ctx.fillStyle = '#f7f3ec';
       ctx.fillRect(0, 0, W, totalH);
 
-      // Soft ambient tint
       const g1 = ctx.createRadialGradient(140, 120, 20, 140, 120, 520);
       g1.addColorStop(0, 'rgba(184, 107, 75, 0.10)');
       g1.addColorStop(1, 'rgba(184, 107, 75, 0)');
@@ -803,121 +865,131 @@
       ctx.fillStyle = g2;
       ctx.fillRect(0, 0, W, totalH);
 
-      // Outer thin frame
       ctx.strokeStyle = '#dfd6c8';
       ctx.lineWidth = 2;
-      drawRoundRect(ctx, 48, 48, W - 96, totalH - 96, 36);
+      drawRoundRect(ctx, 44, 44, W - 88, totalH - 88, 34);
       ctx.stroke();
 
-      // Header
-      let y = 136;
+      let y = 130;
       ctx.textAlign = 'center';
       ctx.fillStyle = '#786e63';
-      ctx.font = '500 24px Pretendard, -apple-system, sans-serif';
+      ctx.font = '500 23px Pretendard, -apple-system, sans-serif';
       ctx.fillText('2026  →  2027', W / 2, y);
 
-      y += 66;
+      y += 64;
       ctx.fillStyle = '#2a2520';
-      ctx.font = '600 50px Hahmlet, Pretendard, Georgia, serif';
+      ctx.font = '600 48px Hahmlet, Pretendard, Georgia, serif';
       ctx.fillText(`${name}의 연말 기록`, W / 2, y);
 
-      y += 58;
+      y += 54;
       ctx.strokeStyle = '#e2d9cb';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(W / 2 - 48, y);
-      ctx.lineTo(W / 2 + 48, y);
+      ctx.moveTo(W / 2 - 46, y);
+      ctx.lineTo(W / 2 + 46, y);
       ctx.stroke();
 
       y += 64;
-      ctx.textAlign = 'left';
 
-      const drawSection = (title, color, softColor, list) => {
-        // Section header
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(padX + 10, y - 10, 10, 0, Math.PI * 2);
-        ctx.fill();
-
+      const drawGroupHeader = (label) => {
+        ctx.textAlign = 'left';
         ctx.fillStyle = '#2a2520';
-        ctx.font = '600 34px Hahmlet, Pretendard, Georgia, serif';
-        ctx.fillText(title, padX + 36, y);
+        ctx.font = '600 32px Hahmlet, Pretendard, Georgia, serif';
+        ctx.fillText(label, padX + 4, y);
+        const tw = ctx.measureText(label).width;
+        ctx.strokeStyle = '#ddd3c4';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padX + tw + 22, y - 10);
+        ctx.lineTo(W - padX, y - 10);
+        ctx.stroke();
+        y += 28;
+      };
 
-        y += 42;
-
-        // Card container
-        const cardH = (list.length
-          ? list.reduce((sum, t) => {
-              ctx.font = itemFont;
-              return sum + wrapText(ctx, t, innerW - 110).length * itemLineH + 20;
-            }, 0)
-          : itemLineH + 18) + 32;
+      const drawSecCard = (sec) => {
+        const list = clean(state[sec.key]);
+        const cardH = calcSecCardH(list);
 
         ctx.fillStyle = '#fffdf9';
-        drawRoundRect(ctx, padX, y, innerW, cardH, 26);
+        drawRoundRect(ctx, padX, y, innerW, cardH, 24);
         ctx.fill();
         ctx.strokeStyle = '#e6dfd3';
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        let iy = y + 36;
+        // Subheader
+        ctx.fillStyle = sec.color;
+        ctx.beginPath();
+        ctx.arc(padX + 34, y + 40, 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#2a2520';
+        ctx.font = '600 28px Hahmlet, Pretendard, Georgia, serif';
+        ctx.fillText(sec.title, padX + 54, y + 50);
+
+        let iy = y + 84;
         if (!list.length) {
           ctx.fillStyle = '#a99f93';
           ctx.font = itemFont;
-          ctx.fillText('아직 비어 있어요', padX + 36, iy + 24);
+          ctx.fillText('비어 있어요', padX + 34, iy + 24);
         } else {
           list.forEach((t, idx) => {
-            ctx.fillStyle = softColor;
-            drawRoundRect(ctx, padX + 28, iy - 2, 36, 36, 10);
+            ctx.fillStyle = sec.soft;
+            drawRoundRect(ctx, padX + 26, iy - 1, 34, 34, 9);
             ctx.fill();
 
-            ctx.fillStyle = color;
-            ctx.font = '600 21px Pretendard, -apple-system, sans-serif';
+            ctx.fillStyle = sec.color;
+            ctx.font = '600 19px Pretendard, -apple-system, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(String(idx + 1), padX + 46, iy + 23);
+            ctx.fillText(String(idx + 1), padX + 43, iy + 22);
 
             ctx.textAlign = 'left';
             ctx.fillStyle = '#2a2520';
             ctx.font = itemFont;
-            const lines = wrapText(ctx, t, innerW - 110);
+            const lines = wrapText(ctx, t, innerW - 108);
             lines.forEach((ln, li) => {
-              ctx.fillText(ln, padX + 82, iy + 26 + li * itemLineH);
+              ctx.fillText(ln, padX + 78, iy + 25 + li * itemLineH);
             });
-            iy += lines.length * itemLineH + 20;
+            iy += lines.length * itemLineH + 16;
           });
         }
-        y += cardH + 54;
+        y += cardH + 20;
       };
 
-      drawSection('2026년을 돌아보며', '#b86b4b', '#f5ebe6', l26);
-      drawSection('2027년 목표 · 바람', '#4e6e5e', '#e9f0ec', l27);
+      drawGroupHeader('2026년 돌아보기');
+      drawSecCard(SECTIONS[0]);
+      drawSecCard(SECTIONS[1]);
+
+      y += 28;
+      drawGroupHeader('2027년 목표');
+      drawSecCard(SECTIONS[2]);
+      drawSecCard(SECTIONS[3]);
 
       if (closingLines.length) {
-        const ch = closingLines.length * 46 + 52;
+        y += 14;
+        const ch = closingLines.length * 44 + 48;
         ctx.fillStyle = '#efe9df';
         drawRoundRect(ctx, padX, y, innerW, ch, 22);
         ctx.fill();
 
         ctx.textAlign = 'center';
         ctx.fillStyle = '#4a4138';
-        ctx.font = '500 28px Hahmlet, Pretendard, Georgia, serif';
+        ctx.font = '500 26px Hahmlet, Pretendard, Georgia, serif';
         closingLines.forEach((ln, i) => {
-          ctx.fillText(ln, W / 2, y + 48 + i * 46);
+          ctx.fillText(ln, W / 2, y + 46 + i * 44);
         });
-        y += ch + 36;
       }
 
-      // Footer
       ctx.textAlign = 'center';
       ctx.fillStyle = '#9e9487';
       ctx.font = '400 22px Pretendard, -apple-system, sans-serif';
-      ctx.fillText('2026.12.31 · 한 해를 마무리하며', W / 2, totalH - 86);
+      ctx.fillText('2026.12.31 · 한 해를 마무리하며', W / 2, totalH - 80);
     }
 
     document.getElementById('makeCardBtn').addEventListener('click', () => {
-      const l26 = cleanList(state.y2026);
-      const l27 = cleanList(state.y2027);
-      if (!l26.length && !l27.length) {
+      const any = SECTIONS.some(s => clean(state[s.key]).length > 0);
+      if (!any) {
         showToast('적어도 한 줄은 먼저 적어 주세요!');
         return;
       }
@@ -966,8 +1038,7 @@
       showToast('이미지 저장 버튼을 눌러 카톡으로 보내 주세요!');
     });
 
-    renderList('y2026');
-    renderList('y2027');
+    SECTIONS.forEach(renderSection);
     updateCounts();
   </script>
 </body>
