@@ -232,6 +232,7 @@
       var best = Math.max(prev, stars);
       store.set('esc:' + m.id, best);
       store.set('esc:ans:' + m.id, m.answer);
+      var gained = HBA.grantCoins ? HBA.grantCoins('escape', m.id, prev === 0) : 0;
       var lastDigit = m.answer.charAt(m.answer.length - 1);
       var isLast = m.id === MISSIONS.length;
       setTimeout(function () {
@@ -240,6 +241,7 @@
           var nextM = missionById(m.id + 1);
           HBA.modal('<div class="big-emoji">🔓</div><h3>MISSION CLEAR!</h3><p>' + m.id + ' · ' + m.title + '</p>' +
             '<div class="stars-big">' + HBA.starsHTML(stars, true) + '</div>' +
+            (gained ? HBA.coinBadge(gained) : '') +
             '<div class="frag">🔑 열쇠 조각 ' + m.frag + ' = <b>' + lastDigit + '</b></div>' +
             '<p class="statline">이 조각은 최종 금고에서 쓰여! 잘 기억해 둬.</p>' +
             '<div class="btns"><button class="btn ghost" type="button" data-act="list">목록</button><button class="btn" type="button" data-act="next">다음 미션 →</button></div>');
@@ -252,6 +254,7 @@
           for (var k = 1; k <= 5; k++) total += Math.min(3, store.num('esc:' + k, 0));
           HBA.modal('<div class="big-emoji">🏆</div><h3>금고가 열렸다!</h3><p>두뇌 성의 황금 트로피를 차지했어, 하준!</p>' +
             '<div class="stars-big">' + HBA.starsHTML(stars, true) + '</div>' +
+            (gained ? HBA.coinBadge(gained) : '') +
             '<p class="statline">최종 비밀번호 <b>' + m.answer + '</b></p>' +
             '<div class="btns"><button class="btn ghost" type="button" data-act="list">미션 목록</button><button class="btn gold" type="button" data-act="home">홈으로</button></div>');
           HBA.modalAction = function (act) {

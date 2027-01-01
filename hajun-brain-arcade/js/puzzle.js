@@ -338,6 +338,7 @@
       var stars = slideStars(n, st.moves);
       var prevRec = store.json('slide:' + n, null) || {};
       var rec2 = saveSlide(n, stars, st.moves, st.finalSecs);
+      var gained = HBA.grantCoins ? HBA.grantCoins('slide', n, !(prevRec.stars > 0)) : 0;
       bestEl.textContent = rec2.bestMoves + '수';
       var newBest = !prevRec.bestMoves || st.moves < prevRec.bestMoves;
       setTimeout(function () {
@@ -345,6 +346,7 @@
         for (var i = 0; i < stars; i++) setTimeout((function (ii) { return function () { Sfx.star(ii); }; })(i), 420 + i * 180);
         HBA.modal('<div class="big-emoji">🧩</div><h3>퍼즐 완성!</h3><p>' + n + '×' + n + ' ' + (n === 3 ? '워밍업' : '마스터') + ' · ' + st.moves + '번 이동</p>' +
           '<div class="stars-big">' + HBA.starsHTML(stars, true) + '</div>' +
+          (gained ? HBA.coinBadge(gained) : '') +
           '<p class="statline">시간 <b>' + fmtTime(st.finalSecs) + '</b> · 이동 <b>' + st.moves + '번</b>' + (newBest ? ' · 🏆 신기록!' : '') + '</p>' +
           '<div class="btns"><button class="btn ghost" type="button" data-act="again">한 번 더</button><button class="btn" type="button" data-act="ng">네모로직 도전</button></div>');
         HBA.modalAction = function (act) {
@@ -483,12 +485,14 @@
       Sfx.clear();
       var prev = store.num('ng:' + idx, 0);
       store.set('ng:' + idx, Math.max(prev, 3));
+      var gained = HBA.grantCoins ? HBA.grantCoins('nono', idx, prev === 0) : 0;
       setTimeout(function () {
         if (!alive || ng !== st) return;
         for (var s = 0; s < 3; s++) setTimeout((function (ii) { return function () { Sfx.star(ii); }; })(s), 420 + s * 180);
         var nextIdx = (idx + 1) % NONO.length;
         HBA.modal('<div class="big-emoji">🎨</div><h3>그림 완성! ' + puzzle.name + '</h3><p>5×5 네모로직 · ' + puzzle.name + ' 도트 그림</p>' +
           '<div class="stars-big">' + HBA.starsHTML(3, true) + '</div>' +
+          (gained ? HBA.coinBadge(gained) : '') +
           '<div class="btns"><button class="btn ghost" type="button" data-act="again">한 번 더</button><button class="btn" type="button" data-act="next">' + NONO[nextIdx].name + ' 도전 →</button></div>');
         HBA.modalAction = function (act) {
           if (act === 'again') { HBA.closeModal(); HBA.modalAction = null; ng = { idx: idx, grid: new Array(25).fill(0), solved: false }; P.ngIdx = idx; renderPuzzleRoot(); }

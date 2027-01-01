@@ -1976,6 +1976,7 @@
       var prev = store.num(skey, 0);
       var best = Math.max(prev, stars);
       store.set(skey, best);
+      var gained = HBA.grantCoins ? HBA.grantCoins('spot', diffId, prev === 0) : 0;
       Sfx.clear();
       var isLast = stage.id === STAGES.length;
       var nextStage = STAGES[(stage.id) % STAGES.length];
@@ -1985,6 +1986,7 @@
       var timeLine = df.time ? '<p class="statline">남은 시간 <b>' + fmtTime(st.timeLeft) + '</b> · ' + df.title + '</p>' : '';
       HBA.modal('<div class="big-emoji">🎉</div><h3>스테이지 클리어!</h3><p>' + stage.id + ' · ' + stage.name + ' · ' + df.title + '</p>' +
         '<div class="stars-big">' + starsHtml + '</div>' +
+        (gained ? HBA.coinBadge(gained) : '') +
         '<p class="statline">' + sub + '</p>' + timeLine +
         (stars < prev ? '' : '<p class="statline">⭐ 내 기록 <b>' + best + '/3</b></p>') +
         '<div class="btns">' +

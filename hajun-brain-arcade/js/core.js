@@ -68,7 +68,8 @@
       clear: function () {
         [523, 659, 784, 1047, 1319].forEach(function (f, i) { blip(f, i * 0.075, 0.22, 'sine', 0.07); });
       },
-      done: function () { [659, 784, 988, 1319].forEach(function (f, i) { blip(f, i * 0.06, 0.18, 'triangle', 0.055); }); }
+      done: function () { [659, 784, 988, 1319].forEach(function (f, i) { blip(f, i * 0.06, 0.18, 'triangle', 0.055); }); },
+      coin: function () { blip(988, 0, 0.08, 'square', 0.03); blip(1319, 0.06, 0.14, 'sine', 0.06); blip(1760, 0.13, 0.22, 'sine', 0.05); }
     };
   })();
   HBA.Sfx = Sfx;
@@ -219,7 +220,13 @@
   };
 
   /* ── 홈 화면 ──────────────────────────────── */
+  function escH(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function home() {
+    var B = (window.HAJUN_CONFIG && window.HAJUN_CONFIG.brand) || {};
+    var SHOP = HBA.SHOP;
+    var prof = (SHOP && SHOP.profile()) || { name: B.defaultName || '하준', avatar: (HBA.AVATAR && HBA.AVATAR.DEFAULT) || {} };
+    var nm = prof.name || B.defaultName || '하준';
+    var coins = SHOP ? SHOP.wallet.coins() : 0;
     var total = totalStars();
     var info = levelInfo(total);
     var sp = spotStars(), pzSt = puzzleStars(), es = escapeStars();
@@ -239,12 +246,21 @@
         '<em>' + (cur ? '지금 여기' : (done ? '달성' : '도전')) + '</em><span class="chev">›</span></button></li>';
     }).join('');
 
+    var strip =
+      '<div class="prof">' +
+        '<button class="prof-av" type="button" data-open-shop aria-label="내 캐릭터 · 상점 옷장 열기">' + HBA.renderAvatarSVG(prof.avatar, { size: 44, label: nm + ' 캐릭터' }) + '</button>' +
+        '<div class="prof-txt"><b class="prof-name">' + escH(nm) + '</b><span class="prof-hello">' + escH((B.welcomePrefix || '어서 와') + ', ' + nm + '!') + '</span></div>' +
+        '<button class="coin-pill" type="button" data-open-shop aria-label="내 코인 · 상점 옷장 열기">🪙 <b>' + coins + '</b></button>' +
+        '<button class="shopbtn" type="button" data-open-shop aria-label="상점 옷장 열기">🛍️ 상점·옷장</button>' +
+      '</div>';
+
     var html =
       '<div class="scr home">' +
+        strip +
         '<div class="hero">' +
           '<span class="pad"></span>' +
-          '<h1><span class="brain">🧠</span> 하준이 두뇌 오락실</h1>' +
-          '<p class="sub">HAJUN BRAIN ARCADE</p>' +
+          '<h1><span class="brain">🧠</span> ' + escH(B.appTitle || '두뇌 오락실') + '</h1>' +
+          '<p class="sub">' + escH(B.subtitle || '') + '</p>' +
           HBA.sfxButtonHTML() +
         '</div>' +
         '<button class="card lvl" type="button" data-open-report aria-label="두뇌 레벨 자세히 보기">' +
@@ -292,11 +308,16 @@
           '<div class="ldr-h">🏅 칭호 사다리 <small>눌러서 칭호 도감 보기</small></div>' +
           '<ul>' + ladder + '</ul>' +
         '</section>' +
-        '<div class="foot">오늘도 뇌를 깨워 보자, 하준! 💙</div>' +
+        '<div class="foot">오늘도 뇌를 깨워 보자, ' + escH(nm) + '! 💙</div>' +
       '</div>';
 
     var node = HBA.el(html);
     node.addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-open-shop]')) {
+        Sfx.unlock(); Sfx.tap();
+        HBA.go('shop');
+        return;
+      }
       if (ev.target.closest('[data-open-report]')) {
         Sfx.unlock(); Sfx.tap();
         openReport();
@@ -427,7 +448,15 @@
 
   HBA.boot = function () {
     wire();
-    stack = [{ name: 'home', params: null }];
-    render('home', null);
+    var B = (window.HAJUN_CONFIG && window.HAJUN_CONFIG.brand) || {};
+    if (B.appTitle) { try { document.title = B.appTitle; } catch (e) {} }
+    if (HBA.SHOP && HBA.SHOP.boot) HBA.SHOP.boot();   // 지갑 1회 이전 지급 (별 → 코인 · 신규 선물)
+    if (HBA.SHOP && !HBA.SHOP.profile()) {            // 첫 방문: 캐릭터 만들기(온보딩)
+      stack = [{ name: 'onboard', params: null }];
+      render('onboard', null);
+    } else {
+      stack = [{ name: 'home', params: null }];
+      render('home', null);
+    }
   };
 })();
