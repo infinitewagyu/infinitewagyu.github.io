@@ -303,8 +303,10 @@
         '</div>' +
         '<div class="onb-prev"><div class="onb-av" data-onb-av></div></div>' +
         '<div class="onb-namecard card">' +
-          '<label class="onb-lbl" for="onb-name">별명 <small>(최대 8글자)</small></label>' +
-          '<input id="onb-name" class="txt-in" type="text" maxlength="8" autocomplete="off" placeholder="' + esc(brandCfg.defaultName || '하준') + '" aria-label="별명">' +
+          '<div class="onb-nrow">' +
+            '<label class="onb-lbl" for="onb-name">별명 <small>(최대 8글자)</small></label>' +
+            '<input id="onb-name" class="txt-in" type="text" maxlength="8" autocomplete="off" placeholder="' + esc(brandCfg.defaultName || '하준') + '" aria-label="별명">' +
+          '</div>' +
           '<div class="onb-presets">' + PRESETS.map(function (p) {
             return '<button class="pchip" type="button" data-preset="' + esc(p) + '">' + esc(p) + '</button>';
           }).join('') + '</div>' +
@@ -326,9 +328,11 @@
 
     function paintAv() { avEl.innerHTML = AV.render(a, { size: 138, label: "내 캐릭터 미리보기" }); }
 
-    function optionBtn(inner, sel, attrs) {
-      return '<button class="obtn' + (sel ? ' on' : '') + '" type="button" ' + attrs + '>' + inner + '</button>';
+    function optionBtn(inner, sel, attrs, extra) {
+      return '<button class="obtn' + (extra ? ' ' + extra : '') + (sel ? ' on' : '') + '" type="button" ' + attrs + '>' + inner + '</button>';
     }
+    // v4.1: 헤어·표정 미리보기는 머리(모자 포함)만 크게 잘라 보여 준다 — 120×120 아바타의 머리 영역
+    var HEAD_VB = '18 0 84 84';
     function freeAvatars(slot) {
       var list = [], i;
       if (slot === 'outfit') list = AV.OUTFITS; else if (slot === 'hat') list = AV.HATS; else list = AV.BGS;
@@ -344,25 +348,26 @@
           html += '<span class="obtn locked" aria-disabled="true"><span class="ob-lock">🔒</span><span class="ob-nm">' + esc(name) + '</span></span>';
         }
       }
-      html += '</div><p class="onb-hint">🔒 잠긴 아이템은 <b>상점</b>에서 코인으로 열 수 있어! 게임을 깨면 코인을 받아 🪙</p>';
+      html += '</div><p class="onb-hint">🪙 잠긴 아이템은 <b>상점</b>에서 코인으로 열 수 있어! 게임을 깨면 코인을 받아</p>';
       return html;
     }
     function optionHTML() {
       if (tab === 'outfit' || tab === 'hat' || tab === 'bg') return freeAvatars(tab);
+      // v4.1: 한 화면에 다 들어가도록 라벨은 줄 왼쪽에 두고, 헤어·표정은 머리만 잘라 보여 주는 한 줄 미니 타일로
       var h = '';
-      h += '<div class="osec"><span class="olbl">피부</span><div class="orow">' + AV.SKINS.map(function (s) {
-        return optionBtn('<span class="sw" style="background:' + s.color + '"></span>', a.skin === s.id, 'data-part="skin:' + s.id + '" aria-label="피부 ' + s.name + '"');
+      h += '<div class="osec oline"><span class="olbl">피부</span><div class="orow">' + AV.SKINS.map(function (s) {
+        return optionBtn('<span class="sw" style="background:' + s.color + '"></span>', a.skin === s.id, 'data-part="skin:' + s.id + '" aria-label="피부 ' + s.name + '"', 'swb');
       }).join('') + '</div></div>';
-      h += '<div class="osec"><span class="olbl">헤어 스타일</span><div class="ogrid3">' + AV.HAIRS.map(function (x) {
+      h += '<div class="osec oline"><span class="olbl">머리색</span><div class="orow">' + AV.HAIR_COLORS.map(function (c) {
+        return optionBtn('<span class="sw dot" style="background:' + c.color + '"></span>', a.hairColor === c.id, 'data-part="hairColor:' + c.id + '" aria-label="머리색 ' + c.name + '"', 'swb dot');
+      }).join('') + '</div></div>';
+      h += '<div class="osec oline"><span class="olbl">헤어</span><div class="ogrid6">' + AV.HAIRS.map(function (x) {
         var st = AV.normalize(Object.assign({}, a, { hair: x.id }));
-        return optionBtn('<span class="ob-av">' + AV.render(st, { size: 56, label: x.name }) + '</span><span class="ob-nm">' + x.name + '</span>', a.hair === x.id, 'data-part="hair:' + x.id + '"');
+        return optionBtn('<span class="ob-av">' + AV.render(st, { size: 56, vb: HEAD_VB, label: x.name }) + '</span><span class="ob-nm">' + x.name + '</span>', a.hair === x.id, 'data-part="hair:' + x.id + '" aria-label="헤어 ' + x.name + '"', 'mini');
       }).join('') + '</div></div>';
-      h += '<div class="osec"><span class="olbl">머리색</span><div class="orow">' + AV.HAIR_COLORS.map(function (c) {
-        return optionBtn('<span class="sw dot" style="background:' + c.color + '"></span>', a.hairColor === c.id, 'data-part="hairColor:' + c.id + '" aria-label="머리색 ' + c.name + '"');
-      }).join('') + '</div></div>';
-      h += '<div class="osec"><span class="olbl">표정</span><div class="ogrid5">' + AV.FACES.map(function (f) {
+      h += '<div class="osec oline"><span class="olbl">표정</span><div class="ogrid5">' + AV.FACES.map(function (f) {
         var st = AV.normalize(Object.assign({}, a, { face: f.id }));
-        return optionBtn('<span class="ob-av">' + AV.render(st, { size: 56, label: f.name }) + '</span><span class="ob-nm">' + f.name + '</span>', a.face === f.id, 'data-part="face:' + f.id + '"');
+        return optionBtn('<span class="ob-av">' + AV.render(st, { size: 56, vb: HEAD_VB, label: f.name }) + '</span><span class="ob-nm">' + f.name + '</span>', a.face === f.id, 'data-part="face:' + f.id + '" aria-label="표정 ' + f.name + '"', 'mini');
       }).join('') + '</div></div>';
       return h;
     }

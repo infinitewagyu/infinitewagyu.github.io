@@ -258,9 +258,11 @@
       '<div class="scr home">' +
         strip +
         '<div class="hero">' +
-          '<span class="pad"></span>' +
-          '<h1><span class="brain">🧠</span> ' + escH(B.appTitle || '두뇌 오락실') + '</h1>' +
-          '<p class="sub">' + escH(B.subtitle || '') + '</p>' +
+          '<span class="pad" aria-hidden="true"></span>' +
+          '<div class="hero-txt">' +
+            '<h1><span class="brain">🧠</span> ' + escH(B.appTitle || '두뇌 오락실') + '</h1>' +
+            '<p class="sub">' + escH(B.subtitle || '') + '</p>' +
+          '</div>' +
           HBA.sfxButtonHTML() +
         '</div>' +
         '<button class="card lvl" type="button" data-open-report aria-label="두뇌 레벨 자세히 보기">' +

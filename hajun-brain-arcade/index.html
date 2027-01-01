@@ -82,13 +82,15 @@ button:active{transform:translateY(1px)}
 
 /* ── 홈 ──────────────────────────────── */
 .home{flex:1; min-height:0; display:flex; flex-direction:column; gap:10px; padding-top:6px}
-.hero{position:relative; text-align:center; padding:2px 0 0}
-.hero h1{margin:0; font-family:var(--t); font-weight:400; font-size:29px; letter-spacing:.5px; line-height:1.1; white-space:nowrap;
+/* v4.1: 제목과 효과음 버튼이 겹치지 않도록 3칸 그리드 — [여백 44][제목][효과음 44] */
+.hero{display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; column-gap:4px; text-align:center; padding:0}
+.hero-txt{min-width:0; display:flex; flex-direction:column; align-items:center}
+.hero h1{margin:0; font-family:var(--t); font-weight:400; font-size:clamp(20px, 6.2vw, 28px); letter-spacing:.5px; line-height:1.1; white-space:nowrap; max-width:100%;
   text-shadow:0 3px 0 rgba(4,12,70,.45), 0 0 26px rgba(120,180,255,.45)}
 .hero h1 .brain{display:inline-block; transform:translateY(1px) rotate(-6deg)}
-.hero .sub{margin:3px 0 0; font-family:var(--b); font-weight:800; font-size:10.5px; letter-spacing:3.2px; color:var(--sub2)}
-.hero .sfxbtn{position:absolute; top:0; right:0}
-.hero .pad{position:absolute; top:0; left:0; width:44px; height:44px}
+.hero .sub{margin:3px 0 0; font-family:var(--b); font-weight:800; font-size:10.5px; letter-spacing:3.2px; color:var(--sub2); white-space:nowrap}
+.hero .sfxbtn{position:static; justify-self:end}
+.hero .pad{width:44px; height:44px}
 
 .lvl{position:relative; width:100%; padding:11px 14px 9px; display:flex; flex-direction:column; gap:8px; text-align:left; color:inherit; font:inherit; cursor:pointer; -webkit-appearance:none; appearance:none}
 .lvl:active{transform:translateY(1px); background:linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.08))}
@@ -466,18 +468,21 @@ button:active{transform:translateY(1px)}
   background:linear-gradient(180deg, rgba(255,204,61,.32), rgba(255,204,61,.12)); border:1px solid rgba(255,204,61,.65)}
 .coin-gain b{font-weight:400; font-size:18px; color:var(--gold)}
 
-/* 첫 캐릭터 온보딩 */
-.onb{flex:1; min-height:0; display:flex; flex-direction:column; gap:6px; padding-top:2px}
+/* 첫 캐릭터 온보딩 (v4.1 — 390×844 · 360×613 모두 스크롤 없이 한 화면) */
+.onb{--otile:46px; --oav:46px; --osw:40px; --osw-in:30px; --odot:36px; --odot-in:20px;
+  flex:1; min-height:0; display:flex; flex-direction:column; gap:6px; padding-top:2px}
 .onb-head{text-align:center; flex:0 0 auto}
 .onb-brand{font-weight:800; font-size:10.5px; letter-spacing:1.4px; color:var(--sub2)}
 .onb-head h1{margin:3px 0 0; font-family:var(--t); font-weight:400; font-size:22px; line-height:1.15; text-shadow:0 2px 0 rgba(4,12,70,.4)}
 .onb-sub{margin:3px 0 0; font-size:11.5px; color:var(--sub)}
-.onb-prev{display:flex; justify-content:center; flex:0 0 auto}
-.onb-av{width:138px; height:138px; border-radius:30px; box-shadow:0 10px 24px rgba(3,10,60,.4), 0 0 0 3px rgba(255,255,255,.3); overflow:hidden; flex:0 0 auto}
+.onb-prev{display:flex; justify-content:center; align-items:center; flex:1 1 auto}
+.onb-av{width:clamp(96px, 15vh, 150px); height:clamp(96px, 15vh, 150px); border-radius:28px; box-shadow:0 10px 24px rgba(3,10,60,.4), 0 0 0 3px rgba(255,255,255,.3); overflow:hidden; flex:0 0 auto}
 .onb-av svg{display:block; width:100%; height:100%}
-.onb-namecard{padding:8px 10px; display:flex; flex-direction:column; gap:6px; flex:0 0 auto}
-.onb-lbl{font-size:11.5px; color:var(--sub2); font-weight:700; display:block; line-height:1}
-.onb-lbl small{font-weight:600; color:var(--dim)}
+.onb-namecard{padding:7px 10px; display:flex; flex-direction:column; gap:5px; flex:0 0 auto}
+.onb-nrow{display:flex; align-items:center; gap:8px}
+.onb-nrow .txt-in{flex:1; min-width:0}
+.onb-lbl{flex:0 0 auto; font-size:11.5px; color:var(--sub2); font-weight:700; display:block; line-height:1.1; white-space:nowrap}
+.onb-lbl small{display:block; font-size:10px; font-weight:600; color:var(--dim); margin-top:2px}
 .txt-in{width:100%; height:44px; border-radius:13px; border:1.5px solid var(--line2); background:rgba(4,12,60,.42); color:#fff; padding:0 12px;
   font-family:var(--t); font-size:17px; outline:none; -webkit-user-select:text; user-select:text}
 .txt-in:focus{border-color:var(--mint); box-shadow:0 0 0 3px rgba(53,227,194,.22)}
@@ -490,26 +495,34 @@ button:active{transform:translateY(1px)}
 .otab{flex:1; min-width:0; min-height:44px; border:none; border-radius:12px; background:transparent; color:var(--sub); font-family:var(--t); font-size:13px; cursor:pointer; white-space:nowrap; padding:0 2px}
 .otab.on{background:linear-gradient(180deg,#4d78ff,#2a52ea); color:#fff; box-shadow:0 3px 0 #14309c}
 .otab:active{transform:translateY(1px)}
-.onb-opts{flex:0 0 auto; display:flex; flex-direction:column; gap:6px}
-.osec{display:flex; flex-direction:column; gap:4px}
+.onb-opts{flex:0 0 auto; display:flex; flex-direction:column; gap:5px}
+.osec{display:flex; flex-direction:column; gap:4px; min-width:0}
+.osec.oline{flex-direction:row; align-items:center; gap:6px}
+.osec.oline>.olbl{flex:0 0 38px; font-size:12px; line-height:1.1}
+.osec.oline>.orow, .osec.oline>.ogrid5, .osec.oline>.ogrid6{flex:1; min-width:0}
 .olbl{font-family:var(--t); font-size:12px; color:var(--sub2); letter-spacing:.3px; line-height:1}
-.orow{display:flex; gap:8px; align-items:center}
+.orow{display:flex; gap:6px; align-items:center}
 .ogrid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px}
-.ogrid5{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px}
-.ogrid6{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px}
-.obtn{min-height:44px; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:2px 1px; border-radius:13px; cursor:pointer;
+.ogrid5{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:3px}
+.ogrid6{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px}
+.obtn{min-height:44px; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:2px 1px 1px; border-radius:13px; cursor:pointer;
   border:1.5px solid var(--line); background:rgba(255,255,255,.07); color:var(--sub); font-family:var(--b); font-size:10px; font-weight:700; line-height:1.1}
-.obtn .ob-av{display:block; width:44px; height:44px; border-radius:12px; overflow:hidden; flex:0 0 auto}
+.obtn .ob-av{display:block; width:var(--oav); height:var(--oav); border-radius:12px; overflow:hidden; flex:0 0 auto}
 .obtn .ob-av svg{display:block; width:100%; height:100%}
 .obtn .ob-nm{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
 .obtn.on{border-color:var(--mint); background:rgba(53,227,194,.2); color:#d6fff7; box-shadow:0 0 0 2px rgba(53,227,194,.35)}
-.obtn.round{width:48px; height:48px; flex:0 0 48px; min-height:48px; border-radius:50%; padding:0}
+.obtn.mini{min-height:0; border-radius:11px}
+.obtn.mini .ob-av{width:var(--otile); height:var(--otile); border-radius:10px; box-shadow:0 2px 5px rgba(3,10,60,.28)}
+.obtn.mini .ob-nm{font-size:9.5px; letter-spacing:-.1px}
+.obtn.swb{width:var(--osw); height:var(--osw); min-height:0; flex:0 0 var(--osw); border-radius:50%; padding:0}
+.obtn.swb .sw{width:var(--osw-in); height:var(--osw-in)}
+.obtn.swb.dot{border-radius:50%}
+.obtn.swb.dot .sw{width:var(--odot-in); height:var(--odot-in)}
 .obtn.locked{opacity:.55; background:rgba(4,12,60,.3); border-style:dashed; cursor:default}
-.obtn.locked .ob-lock{font-size:17px; line-height:40px}
-.sw{display:block; width:32px; height:32px; border-radius:50%; box-shadow:inset 0 -3px 0 rgba(0,0,0,.14), inset 0 2px 0 rgba(255,255,255,.4)}
-.sw.dot{width:24px; height:24px}
-.obtn.round .sw{width:36px; height:36px}
-.onb-hint{font-size:11px; color:var(--sub); margin:2px 2px 0; line-height:1.35}
+.obtn.locked .ob-lock{font-size:17px; line-height:var(--oav)}
+.sw{display:block; width:30px; height:30px; border-radius:50%; box-shadow:inset 0 -3px 0 rgba(0,0,0,.14), inset 0 2px 0 rgba(255,255,255,.4)}
+.sw.dot{width:20px; height:20px}
+.onb-hint{font-size:11px; color:var(--sub); margin:2px 2px 0; line-height:1.35; word-break:keep-all}
 .onb-hint b{color:var(--mint)}
 .onb-cta{position:sticky; bottom:0; margin-top:auto; padding:6px 0 2px; z-index:2; background:linear-gradient(180deg, rgba(13,30,120,0), rgba(13,30,120,.9) 45%)}
 
@@ -569,7 +582,15 @@ button:active{transform:translateY(1px)}
 
 @media (min-height:820px){
   .home{gap:9px; padding-top:4px}
-  .hero h1{font-size:29.5px; padding:0 4px}
+  .hero h1{font-size:clamp(21px, 6.2vw, 28px)}
+  /* v4.1: 긴 화면에선 온보딩 조작부를 여유 있게 키우고 남는 높이는 미리보기 영역이 먹는다 */
+  .onb{--otile:52px; --oav:54px; --osw:46px; --osw-in:34px; --odot:44px; --odot-in:24px; gap:8px}
+  .onb-av{width:clamp(120px, 17.5vh, 158px); height:clamp(120px, 17.5vh, 158px); border-radius:30px}
+  .onb-namecard{padding:9px 12px; gap:6px}
+  .onb-tabs{padding:4px}
+  .otab{min-height:46px; font-size:13.5px}
+  .onb-opts{gap:6px}
+  .obtn.mini .ob-nm{font-size:10px}
   .lvl{padding:11px 15px 9px}
   .game{padding:13px 14px 13px 16px; grid-template-columns:56px 1fr 18px; gap:13px}
   .g-art{width:56px; height:56px}
@@ -580,7 +601,7 @@ button:active{transform:translateY(1px)}
   .ladder ul{gap:5px}
 }
 @media (max-height:740px){
-  .hero h1{font-size:20px}
+  .hero h1{font-size:clamp(17px, 5.9vw, 21px)}
   .hero .sub{font-size:9.5px; letter-spacing:2.6px; margin-top:1px}
   .home{gap:4px; padding-top:2px}
   .lvl{padding:4px 11px 4px; gap:4px}
@@ -636,11 +657,15 @@ button:active{transform:translateY(1px)}
   .prof{min-height:44px}
   .prof-av{width:44px; height:44px; flex:0 0 44px; border-radius:15px}
   .prof-name{font-size:15px}
-  .onb{gap:6px; padding-top:2px}
+  .onb{--otile:40px; --oav:44px; --osw:36px; --osw-in:26px; --odot:36px; --odot-in:20px; gap:5px; padding-top:2px}
   .onb-head h1{font-size:18.5px}
   .onb-sub{display:none}
-  .onb-av{width:112px; height:112px; border-radius:26px}
+  .onb-av{width:clamp(88px, 14.6vh, 108px); height:clamp(88px, 14.6vh, 108px); border-radius:24px}
   .onb-namecard{padding:6px 8px; gap:4px}
+  .onb-namecard .txt-in{height:42px; font-size:16px}
+  .onb-tabs{padding:2px}
+  .onb-opts{gap:4px}
+  .osec.oline>.olbl{flex-basis:34px; font-size:11.5px}
   .onb-cta{padding:4px 0 2px}
   .shop-prev{padding:8px}
   .spv-av{width:104px; height:104px; flex:0 0 104px; border-radius:24px}

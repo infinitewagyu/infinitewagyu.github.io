@@ -247,6 +247,10 @@
     return g;
   }
 
+  /* ── 목 ────────────────────────────────────────────────── */
+  // 턱(78) 밑에서 셔츠 깃(89~93) 속까지 이어지는 목. 아래쪽은 옷이 덮는다.
+  var NECK = 'M51.5 66 C51.5 77 50.5 86 49 93.5 L71 93.5 C69.5 86 68.5 77 68.5 66 Z';
+
   /* ── 옷 ────────────────────────────────────────────────── */
   var TORSO = 'M30 120 C30 104 41 89 60 89 C79 89 90 104 90 120 Z';
   function outfitBack(id) {
@@ -386,18 +390,21 @@
     var hcDark = shade(hc, -0.34);
     var brow = shade(hc, -0.5);
     var size = opts.size ? ' width="' + opts.size + '" height="' + opts.size + '"' : '';
+    var vb = opts.vb || '0 0 120 120';
     var cls = opts.cls ? ' class="' + opts.cls + '"' : '';
     var label = opts.label || '내 캐릭터';
 
-    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"' + size + cls + ' role="img" aria-label="' + label + '">';
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '"' + size + cls + ' role="img" aria-label="' + label + '">';
     s += bgSVG(a.bg, uid);
-    s += '<defs><clipPath id="' + uid + 't"><path d="' + TORSO + '"/></clipPath></defs>';
+    s += '<defs><clipPath id="' + uid + 't"><path d="' + TORSO + '"/></clipPath>' +
+      '<clipPath id="' + uid + 'n"><path d="' + NECK + '"/></clipPath></defs>';
     s += '<ellipse cx="60" cy="116" rx="34" ry="6" fill="#04103f" opacity=".22"/>';
     s += hairBack(a.hair, hc, hcDark);
     s += outfitBack(a.outfit);
     s += '<circle cx="31" cy="113" r="5.2" fill="' + sk.color + '"/><circle cx="89" cy="113" r="5.2" fill="' + sk.color + '"/>';
     s += '<path d="' + TORSO + '" fill="' + sk.color + '"/>';
-    s += '<rect x="53" y="70" width="14" height="14" rx="6" fill="' + sk.shade + '"/>';
+    s += '<path d="' + NECK + '" fill="' + sk.color + '"/>';
+    s += '<g clip-path="url(#' + uid + 'n)"><ellipse cx="60" cy="56" rx="29" ry="26" fill="' + sk.shade + '" opacity=".62"/></g>';
     s += outfitSVG(a.outfit, uid, sk);
     s += '<circle cx="32.5" cy="55" r="5.5" fill="' + sk.color + '"/><circle cx="87.5" cy="55" r="5.5" fill="' + sk.color + '"/>';
     s += '<circle cx="32.5" cy="55" r="2.6" fill="' + sk.shade + '"/><circle cx="87.5" cy="55" r="2.6" fill="' + sk.shade + '"/>';
