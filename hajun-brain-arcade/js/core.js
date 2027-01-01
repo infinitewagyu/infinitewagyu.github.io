@@ -264,7 +264,7 @@
             '<span class="g-art">' + SVG_SPOT + '</span>' +
             '<span class="g-txt">' +
               '<b class="g-name">틀린그림찾기 <em>SPOT</em></b>' +
-              '<i class="g-desc">괌 해변부터 보물섬까지, 숨은 5곳!</i>' +
+              '<i class="g-desc">상·중·하 난이도! 숨은 5·7·9곳</i>' +
               '<span class="g-prog">' + miniStars(spotStars_, sp.max) + '<em>' + spotDone + '/8 스테이지 · ⭐' + spotStars_ + '/24</em></span>' +
             '</span>' +
             '<span class="g-go">›</span>' +
@@ -332,6 +332,16 @@
         '<span class="rep-game"><b>' + r.name + '</b><i class="rep-bar"><i style="width:' + pct + '%;background:' + r.col + '"></i></i></span>' +
         '<span class="rep-num">' + r.got + '<small>/' + r.max + '</small></span></div>';
     }).join('');
+    var dfSec = '';
+    if (HBA.spotDiffStats) {
+      var ds = HBA.spotDiffStats();
+      var dfDefs = [['easy', '🔍 하 · 입문', '#35e3c2'], ['mid', '🎯 중 · 도전', '#ffcc3d'], ['hard', '🦅 상 · 마스터', '#ff7f9a']];
+      dfSec = '<div class="rep-sec-h">🎯 틀린그림찾기 난이도 정복</div>' + dfDefs.map(function (d) {
+        var s = ds[d[0]], pct = Math.round(s.stars / s.max * 100);
+        return '<div class="rep-df" data-diff="' + d[0] + '"><b>' + d[1] + '</b><i class="rep-bar"><i style="width:' + pct + '%;background:' + d[2] + '"></i></i>' +
+          '<span class="rep-num">' + s.stars + '<small>/' + s.max + '</small></span></div>';
+      }).join('');
+    }
     var ladder = TITLES.slice().reverse().map(function (t) {
       var cur = t.name === info.title.name;
       var done = total >= t.min && !cur;
@@ -348,7 +358,7 @@
         '<p class="rep-tag">LV ' + info.level + ' · ' + info.title.tag + ' · ⭐ ' + total + '/' + MAX_STARS + '</p>' +
         '<p class="rep-desc">' + info.title.desc + '</p></div>' +
         '<div class="rep-next">' + nextLine + '</div>' +
-        '<div class="rep-sec-h">🎮 게임별 별 현황</div>' + rows +
+        '<div class="rep-sec-h">🎮 게임별 별 현황</div>' + rows + dfSec +
         '<div class="rep-sec-h">🏅 칭호 사다리</div><ul class="rep-ladder">' + ladder + '</ul>' +
         '<div class="btns"><button class="btn" type="button" data-act="rep-close">확인!</button></div>' +
       '</div>');
