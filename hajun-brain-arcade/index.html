@@ -83,7 +83,7 @@ button:active{transform:translateY(1px)}
 /* ── 홈 ──────────────────────────────── */
 .home{flex:1; min-height:0; display:flex; flex-direction:column; gap:10px; padding-top:6px}
 .hero{position:relative; text-align:center; padding:2px 0 0}
-.hero h1{margin:0; font-family:var(--t); font-weight:400; font-size:29px; letter-spacing:.5px; line-height:1.1;
+.hero h1{margin:0; font-family:var(--t); font-weight:400; font-size:29px; letter-spacing:.5px; line-height:1.1; white-space:nowrap;
   text-shadow:0 3px 0 rgba(4,12,70,.45), 0 0 26px rgba(120,180,255,.45)}
 .hero h1 .brain{display:inline-block; transform:translateY(1px) rotate(-6deg)}
 .hero .sub{margin:3px 0 0; font-family:var(--b); font-weight:800; font-size:10.5px; letter-spacing:3.2px; color:var(--sub2)}
@@ -323,7 +323,7 @@ button:active{transform:translateY(1px)}
 .toast.on{opacity:1; transform:translate(-50%,0)}
 @media (min-height:740px){
   .home{gap:13px; padding-top:14px}
-  .hero h1{font-size:31px}
+  .hero h1{font-size:29.5px; padding:0 4px}
   .lvl{padding:14px 16px}
   .game{padding:15px 14px 15px 16px; grid-template-columns:56px 1fr 18px; gap:13px}
   .g-art{width:56px; height:56px}
