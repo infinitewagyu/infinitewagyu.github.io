@@ -1,4 +1,4 @@
-/* 하준이 두뇌 오락실 — 중앙 설정 (브랜드 · 상업 모드 · 코인 보상표)
+/* 브레인 오락실 — 중앙 설정 (브랜드 · 상업 모드 · 코인 보상표)
  *
  * 브랜드/상업용 전환은 이 파일 하나만 고치면 된다.
  *  - 브랜드 이름·문구: HAJUN_CONFIG.brand
@@ -11,11 +11,11 @@
   window.HAJUN_CONFIG = {
     /* ── 브랜드 (여기만 바꾸면 앱 전체 문구가 따라온다) ───────────── */
     brand: {
-      appTitle: '하준이 두뇌 오락실',   // 문서 <title>, 홈 큰 제목
-      shortTitle: '두뇌 오락실',         // 좁은 자리(공유·타이틀 축약)
-      subtitle: 'HAJUN BRAIN ARCADE',    // 홈 영문 부제
-      defaultName: '하준',               // 별명 기본값 · 입력칸 placeholder
-      welcomePrefix: '어서 와'           // 첫 화면 인사 앞말 ("어서 와, 하준!")
+      appTitle: '브레인 오락실',         // 문서 <title>, 홈 큰 제목
+      shortTitle: '브레인 오락실',       // 좁은 자리(공유·타이틀 축약)
+      subtitle: 'BRAIN ARCADE',          // 홈 영문 부제
+      defaultName: '브레인킹',           // 별명 기본값 · 입력칸 placeholder
+      welcomePrefix: '어서 와'           // 첫 화면 인사 앞말 ("어서 와, 브레인킹!")
     },
 
     /* ── 상업용 전환 스위치 ─────────────────────────────────────── */

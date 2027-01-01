@@ -1,4 +1,4 @@
-/* 하준이 두뇌 오락실 — 상점 · 옷장 · 지갑(코인) · 첫 캐릭터 온보딩 · StoreAdapter
+/* 브레인 오락실 — 상점 · 옷장 · 지갑(코인) · 첫 캐릭터 온보딩 · StoreAdapter
  *
  * 저장 키 (모두 hajun: 접두사가 붙는다)
  *   coins            코인 잔액 (숫자)
@@ -35,7 +35,7 @@
     { id: 'outfit_detective', slot: 'outfit', name: '탐정 코트', icon: '🕵️', tier: 'coin', currency: 'coin', price: 130, gemPrice: 45, desc: '나비넥타이 멋쟁이 코트' },
     { id: 'outfit_space', slot: 'outfit', name: '우주복', icon: '🚀', tier: 'coin', currency: 'coin', price: 170, gemPrice: 60, desc: '반짝이는 우주 탐험복' },
     { id: 'outfit_pirate', slot: 'outfit', name: '해적 재킷', icon: '🏴‍☠️', tier: 'coin', currency: 'coin', price: 210, gemPrice: 75, desc: '금단추 해적 선장 재킷' },
-    { id: 'outfit_champion', slot: 'outfit', name: '황금 챔피언 망토', icon: '🏆', tier: 'premium', currency: 'coin', price: 320, gemPrice: 120, bundleId: 'bundle_champion', desc: '두뇌 오락실 챔피언의 망토' },
+    { id: 'outfit_champion', slot: 'outfit', name: '황금 챔피언 망토', icon: '🏆', tier: 'premium', currency: 'coin', price: 320, gemPrice: 120, bundleId: 'bundle_champion', desc: '브레인 오락실 챔피언의 망토' },
 
     /* ── 모자 · 액세서리 (8) ── */
     { id: 'hat_none', slot: 'hat', name: '없음', icon: '✨', tier: 'free', currency: 'coin', price: 0, desc: '아무것도 안 쓴 깔끔한 모습' },
@@ -116,14 +116,14 @@
       var p = store.json('profile', null);
       if (!p || typeof p !== 'object') return null;
       return {
-        name: typeof p.name === 'string' && p.name ? p.name : (brand().defaultName || '하준'),
+        name: typeof p.name === 'string' && p.name ? p.name : (brand().defaultName || '브레인킹'),
         avatar: AV.normalize(p.avatar),
         createdAt: p.createdAt || 0
       };
     },
     create: function (name, avatar) {
       var p = {
-        name: cleanName(name) || brand().defaultName || '하준',
+        name: cleanName(name) || brand().defaultName || '브레인킹',
         avatar: AV.normalize(avatar),
         createdAt: Date.now()
       };
@@ -131,10 +131,10 @@
       return p;
     },
     save: function (p) { store.setJson('profile', p); return p; },
-    name: function () { var p = Profile.get(); return p ? p.name : (brand().defaultName || '하준'); },
+    name: function () { var p = Profile.get(); return p ? p.name : (brand().defaultName || '브레인킹'); },
     avatar: function () { var p = Profile.get(); return p ? p.avatar : AV.normalize(null); },
     setAvatar: function (a) { var p = Profile.get() || Profile.create(null, a); p.avatar = AV.normalize(a); Profile.save(p); return p; },
-    setName: function (n) { var p = Profile.get() || Profile.create(n, null); p.name = cleanName(n) || brand().defaultName || '하준'; Profile.save(p); return p.name; }
+    setName: function (n) { var p = Profile.get() || Profile.create(n, null); p.name = cleanName(n) || brand().defaultName || '브레인킹'; Profile.save(p); return p.name; }
   };
   function cleanName(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, 8); }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -288,7 +288,7 @@
   }
 
   /* ══════════════ 온보딩 (#screen-onboard) ══════════════ */
-  var PRESETS = ['하준', '브레인킹', '탐정', '스피드'];
+  var PRESETS = ['브레인킹', '탐정', '스피드', '퍼즐러'];
   function onboardScreen() {
     var a = AV.normalize(null);
     var tab = 'face';
@@ -297,15 +297,15 @@
     var node = HBA.el(
       '<div class="scr onb">' +
         '<div class="onb-head">' +
-          '<div class="onb-brand">🧠 ' + esc(brandCfg.appTitle || '두뇌 오락실') + '</div>' +
+          '<div class="onb-brand">🧠 ' + esc(brandCfg.appTitle || '브레인 오락실') + '</div>' +
           '<h1>' + esc(brandCfg.welcomePrefix || '어서 와') + '! 내 캐릭터 만들자</h1>' +
-          '<p class="onb-sub">별명과 캐릭터를 골라 두뇌 오락실에 입장! ✨</p>' +
+          '<p class="onb-sub">별명과 캐릭터를 골라 브레인 오락실에 입장! ✨</p>' +
         '</div>' +
         '<div class="onb-prev"><div class="onb-av" data-onb-av></div></div>' +
         '<div class="onb-namecard card">' +
           '<div class="onb-nrow">' +
             '<label class="onb-lbl" for="onb-name">별명 <small>(최대 8글자)</small></label>' +
-            '<input id="onb-name" class="txt-in" type="text" maxlength="8" autocomplete="off" placeholder="' + esc(brandCfg.defaultName || '하준') + '" aria-label="별명">' +
+            '<input id="onb-name" class="txt-in" type="text" maxlength="8" autocomplete="off" placeholder="' + esc(brandCfg.defaultName || '브레인킹') + '" aria-label="별명">' +
           '</div>' +
           '<div class="onb-presets">' + PRESETS.map(function (p) {
             return '<button class="pchip" type="button" data-preset="' + esc(p) + '">' + esc(p) + '</button>';
@@ -446,7 +446,7 @@
         '<div class="shop-prev card">' +
           '<div class="spv-av" data-prev-av></div>' +
           '<div class="spv-info">' +
-            '<div class="spv-row"><b class="spv-name" data-prev-name>하준</b>' +
+            '<div class="spv-row"><b class="spv-name" data-prev-name>브레인킹</b>' +
               '<button class="rename-btn" type="button" data-rename aria-label="별명 바꾸기">✏️ 별명 변경</button></div>' +
             '<div class="spv-try" data-try-label>지금 내 모습</div>' +
             '<div class="spv-trybtns" data-try-btns></div>' +
@@ -653,7 +653,7 @@
         '<div class="rn">' +
           '<div class="rn-ic">✏️</div><h3>별명 바꾸기</h3>' +
           '<p class="rn-sub">최대 8글자까지 쓸 수 있어</p>' +
-          '<input id="rn-in" class="txt-in" type="text" maxlength="8" autocomplete="off" value="' + esc(cur) + '" placeholder="' + esc(brand().defaultName || '하준') + '" aria-label="새 별명">' +
+          '<input id="rn-in" class="txt-in" type="text" maxlength="8" autocomplete="off" value="' + esc(cur) + '" placeholder="' + esc(brand().defaultName || '브레인킹') + '" aria-label="새 별명">' +
           '<div class="btns"><button class="btn ghost" type="button" data-act="rn-cancel">취소</button><button class="btn" type="button" data-act="rn-save">저장!</button></div>' +
         '</div>');
       var inp = document.getElementById('rn-in');

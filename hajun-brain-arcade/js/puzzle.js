@@ -1,4 +1,4 @@
-/* 하준이 두뇌 오락실 — 🧩 논리 퍼즐 (숫자 슬라이딩 3×3·4×4 + 네모로직 5×5) */
+/* 브레인 오락실 — 🧩 논리 퍼즐 (숫자 슬라이딩 3×3·4×4 + 네모로직 5×5) */
 (function () {
   'use strict';
   var HBA = window.HBA, store = HBA.store, Sfx = HBA.Sfx;

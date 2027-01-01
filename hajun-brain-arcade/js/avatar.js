@@ -1,4 +1,4 @@
-/* 하준이 두뇌 오락실 — 레이어드 SVG SD 캐릭터 엔진 (외부 이미지 파일 0개)
+/* 브레인 오락실 — 레이어드 SVG SD 캐릭터 엔진 (외부 이미지 파일 0개)
  *
  *   HBA.AVATAR.render(state, opts) → <svg> 문자열 (viewBox 0 0 120 120)
  *   HBA.AVATAR.normalize(state)    → 빠진/모르는 값은 기본값으로 채운 사본

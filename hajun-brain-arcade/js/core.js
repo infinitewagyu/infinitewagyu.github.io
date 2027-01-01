@@ -1,4 +1,4 @@
-/* 하준이 두뇌 오락실 — core: 저장소, 효과음, 레벨/칭호, 화면 이동, 홈 */
+/* 브레인 오락실 — core: 저장소, 효과음, 레벨/칭호, 화면 이동, 홈 */
 (function () {
   'use strict';
   var HBA = window.HBA = window.HBA || {};
@@ -79,7 +79,7 @@
   HBA.MAX_STARS = MAX_STARS;
   HBA.MAX_LEVEL = MAX_LEVEL;
   var TITLES = [
-    { min: 38, name: '브레인 킹', emoji: '👑', tag: 'KING', desc: '두뇌 오락실의 진짜 왕! 모든 퍼즐을 정복했어!' },
+    { min: 38, name: '브레인 킹', emoji: '👑', tag: 'KING', desc: '브레인 오락실의 진짜 왕! 모든 퍼즐을 정복했어!' },
     { min: 22, name: '퍼즐 마스터', emoji: '🧩', tag: 'MASTER', desc: '어려운 퍼즐도 척척 풀어내는 달인!' },
     { min: 8, name: '추리 탐정', emoji: '🕵️', tag: 'DETECTIVE', desc: '단서를 모아 스스로 추리하는 탐정!' },
     { min: 0, name: '관찰 루키', emoji: '🔍', tag: 'ROOKIE', desc: '작은 차이도 놓치지 않는 눈을 키우는 중!' }
@@ -224,8 +224,8 @@
   function home() {
     var B = (window.HAJUN_CONFIG && window.HAJUN_CONFIG.brand) || {};
     var SHOP = HBA.SHOP;
-    var prof = (SHOP && SHOP.profile()) || { name: B.defaultName || '하준', avatar: (HBA.AVATAR && HBA.AVATAR.DEFAULT) || {} };
-    var nm = prof.name || B.defaultName || '하준';
+    var prof = (SHOP && SHOP.profile()) || { name: B.defaultName || '브레인킹', avatar: (HBA.AVATAR && HBA.AVATAR.DEFAULT) || {} };
+    var nm = prof.name || B.defaultName || '브레인킹';
     var coins = SHOP ? SHOP.wallet.coins() : 0;
     var total = totalStars();
     var info = levelInfo(total);
@@ -260,7 +260,7 @@
         '<div class="hero">' +
           '<span class="pad" aria-hidden="true"></span>' +
           '<div class="hero-txt">' +
-            '<h1><span class="brain">🧠</span> ' + escH(B.appTitle || '두뇌 오락실') + '</h1>' +
+            '<h1><span class="brain">🧠</span> ' + escH(B.appTitle || '브레인 오락실') + '</h1>' +
             '<p class="sub">' + escH(B.subtitle || '') + '</p>' +
           '</div>' +
           HBA.sfxButtonHTML() +

@@ -1,4 +1,4 @@
-/* 하준이 두뇌 오락실 — 🔍 틀린그림찾기 (Canvas2D 레이어드 일러스트 8스테이지) */
+/* 브레인 오락실 — 🔍 틀린그림찾기 (Canvas2D 레이어드 일러스트 8스테이지) */
 (function () {
   'use strict';
   var HBA = window.HBA, store = HBA.store, Sfx = HBA.Sfx;

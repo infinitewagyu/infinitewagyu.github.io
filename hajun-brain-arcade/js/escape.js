@@ -1,4 +1,4 @@
-/* 하준이 두뇌 오락실 — 🕵️ 방탈출 암호 추리 미션 (5스테이지) */
+/* 브레인 오락실 — 🕵️ 방탈출 암호 추리 미션 (5스테이지) */
 (function () {
   'use strict';
   var HBA = window.HBA, store = HBA.store, Sfx = HBA.Sfx;
@@ -61,16 +61,16 @@
       story: '금고 앞에 세 친구가 서 있다. 셋 중 딱 한 명만 거짓말을 했다. 누가 어느 자리에 앉았을까?',
       puzzle: function () {
         return '<div class="stmts">' +
-          '<div class="stmt"><i class="av a1">하</i><p><b>하준</b><small>5호</small> "나는 1번 자리가 아니야."</p></div>' +
+          '<div class="stmt"><i class="av a1">도</i><p><b>도윤</b><small>5호</small> "나는 1번 자리가 아니야."</p></div>' +
           '<div class="stmt"><i class="av a2">민</i><p><b>민준</b><small>3호</small> "서연이는 2번 자리에 앉았어."</p></div>' +
-          '<div class="stmt"><i class="av a3">서</i><p><b>서연</b><small>8호</small> "하준이는 3번 자리에 앉았어."</p></div>' +
+          '<div class="stmt"><i class="av a3">서</i><p><b>서연</b><small>8호</small> "도윤이는 3번 자리에 앉았어."</p></div>' +
         '</div>' +
         '<p class="cap">★ 셋 중 딱 한 명만 거짓말! 자리는 1번·2번·3번이 하나씩.</p>';
       },
       question: '1·2·3번 자리 순서로 앉은 친구의 번호를 이어 붙이면? (세 자리 수)',
       hints: [
         '한 명씩 "이 친구가 거짓말"이라고 가정하고, 나머지 두 말이 모두 맞아떨어지는지 확인해 봐.',
-        '서연이 말이 사실이면 하준이는 3번 자리! 그러면 민준이 말은 거짓이 되고, 나머지도 딱 맞아떨어져.'
+        '서연이 말이 사실이면 도윤이는 3번 자리! 그러면 민준이 말은 거짓이 되고, 나머지도 딱 맞아떨어져.'
       ],
       frag: '④'
     },
@@ -252,7 +252,7 @@
         } else {
           var total = 0;
           for (var k = 1; k <= 5; k++) total += Math.min(3, store.num('esc:' + k, 0));
-          HBA.modal('<div class="big-emoji">🏆</div><h3>금고가 열렸다!</h3><p>두뇌 성의 황금 트로피를 차지했어, 하준!</p>' +
+          HBA.modal('<div class="big-emoji">🏆</div><h3>금고가 열렸다!</h3><p>두뇌 성의 황금 트로피를 차지했어!</p>' +
             '<div class="stars-big">' + HBA.starsHTML(stars, true) + '</div>' +
             (gained ? HBA.coinBadge(gained) : '') +
             '<p class="statline">최종 비밀번호 <b>' + m.answer + '</b></p>' +
