@@ -1,4 +1,4 @@
-/* 하준이 두뇌 오락실 — 🔍 틀린그림찾기 (Canvas2D 레이어드 일러스트 4스테이지) */
+/* 하준이 두뇌 오락실 — 🔍 틀린그림찾기 (Canvas2D 레이어드 일러스트 8스테이지) */
 (function () {
   'use strict';
   var HBA = window.HBA, store = HBA.store, Sfx = HBA.Sfx;
@@ -670,6 +670,534 @@
     c.fillStyle = fg; c.fill();
   }
 
+  /* ════════════════════════════════════════════
+     STAGE 5 · 공룡 탐험 계곡
+     차이: 0 화산 연기 · 1 브라키오 나뭇잎 · 2 티라노 등가시 · 3 하늘의 익룡 · 4 둥지의 알 하나
+     ════════════════════════════════════════════ */
+  function palmTree(c, bx, by, tx, ty, sc) {
+    c.beginPath(); c.moveTo(bx - 4 * sc, by);
+    c.quadraticCurveTo((bx + tx) / 2 - 6 * sc, (by + ty) / 2, tx - 2.4 * sc, ty);
+    c.lineTo(tx + 2.4 * sc, ty);
+    c.quadraticCurveTo((bx + tx) / 2 + 6 * sc, (by + ty) / 2, bx + 4 * sc, by);
+    c.closePath(); c.fillStyle = '#8a5a2e'; c.fill();
+    c.strokeStyle = 'rgba(70,40,16,.5)'; c.lineWidth = 1.2 * sc; c.lineCap = 'round';
+    for (var k = 1; k <= 4; k++) {
+      var t = k / 5, mx = bx + (tx - bx) * t, my = by + (ty - by) * t;
+      c.beginPath(); c.moveTo(mx - 3.6 * sc, my); c.quadraticCurveTo(mx, my + 1.6 * sc, mx + 3.6 * sc, my); c.stroke();
+    }
+    c.lineCap = 'butt';
+    var lv = [[-2.9, 29, 8, '#1f8f58'], [-2.35, 32, 9, '#34b873'], [-1.85, 29, 8, '#22945a'], [-1.3, 25, 7, '#34b873'], [-0.85, 29, 9, '#1f8f58'], [-0.35, 32, 9, '#34b873'], [0.22, 29, 8, '#22945a']];
+    for (var i = 0; i < lv.length; i++) palmLeaf(c, tx, ty, lv[i][0], lv[i][1] * sc, lv[i][2] * sc, lv[i][3]);
+  }
+  function drawEgg(c, x, y, col, spot) {
+    ell(c, x, y, 6.5, 8.5, 0, col);
+    ell(c, x - 2, y - 3, 2.4, 3.6, -0.3, 'rgba(255,255,255,.55)');
+    circ(c, x + 1.6, y + 1.4, 1.5, spot); circ(c, x - 1.8, y + 3.4, 1.2, spot); circ(c, x + 2.6, y - 2.2, 1.1, spot);
+  }
+  function drawDino(c, d) {
+    var i;
+    // 노을 하늘
+    c.fillStyle = vgrad(c, 0, 150, [[0, '#ff9b63'], [0.5, '#ffc46e'], [1, '#ffe9a6']]);
+    c.fillRect(0, 0, W, 150);
+    // 해
+    circ(c, 284, 36, 27, 'rgba(255,244,180,.32)');
+    circ(c, 284, 36, 15, '#fff4b0');
+    // 구름
+    cloud(c, 104, 78, 0.55, 0.8);
+    cloud(c, 232, 66, 0.5, 0.78);
+    // 화산
+    poly(c, [[2, 154], [54, 54], [60, 50], [72, 50], [78, 54], [132, 154]], vgrad(c, 50, 154, [[0, '#7d4a72'], [0.6, '#5a3160'], [1, '#3f2250']]));
+    line(c, 59, 58, 40, 120, 1.6, 'rgba(255,220,220,.18)');
+    line(c, 71, 60, 90, 122, 1.6, 'rgba(255,220,220,.14)');
+    // 분화구
+    ell(c, 66, 53, 10, 3.8, 0, '#ff7a3c');
+    ell(c, 66, 53, 6.4, 2.2, 0, '#ffd166');
+    // 용암 줄기
+    c.lineCap = 'round';
+    c.beginPath(); c.moveTo(60, 56); c.bezierCurveTo(52, 80, 64, 100, 46, 132); c.strokeStyle = '#ff6a38'; c.lineWidth = 4.6; c.stroke();
+    c.beginPath(); c.moveTo(72, 56); c.bezierCurveTo(74, 78, 82, 92, 76, 114); c.strokeStyle = '#ff8a3c'; c.lineWidth = 3.6; c.stroke();
+    c.lineCap = 'butt';
+    // 연기 (차이 0)
+    if (!d.has(0)) {
+      circ(c, 66, 27, 6.2, '#f4e9e0');
+      circ(c, 57, 20, 4.6, '#ead9d0');
+      circ(c, 74, 17, 4.6, '#f8efe8');
+      circ(c, 65, 20, 3.2, '#fff7f0');
+    }
+    // 먼 산
+    poly(c, [[126, 154], [160, 116], [186, 136], [226, 104], [262, 134], [296, 112], [320, 140], [320, 154]], '#8f5478');
+    poly(c, [[150, 154], [196, 122], [232, 146], [268, 126], [320, 152], [320, 154]], '#713f6a');
+    // 땅
+    c.beginPath(); c.moveTo(0, 150); c.bezierCurveTo(80, 140, 200, 152, 320, 140);
+    c.lineTo(320, 240); c.lineTo(0, 240); c.closePath();
+    c.fillStyle = vgrad(c, 142, 240, [[0, '#8fd46a'], [0.45, '#5fb556'], [1, '#3c8a48']]); c.fill();
+    // 강
+    c.beginPath(); c.moveTo(0, 168); c.bezierCurveTo(70, 158, 150, 176, 220, 166); c.bezierCurveTo(260, 160, 290, 168, 320, 162);
+    c.lineTo(320, 180); c.bezierCurveTo(280, 186, 250, 180, 210, 184); c.bezierCurveTo(140, 192, 70, 176, 0, 186); c.closePath();
+    c.fillStyle = vgrad(c, 158, 190, [[0, '#8be6f2'], [1, '#4bb9e0']]); c.fill();
+    var wv = [[28, 174], [86, 170], [244, 172], [294, 170]];
+    for (i = 0; i < wv.length; i++) {
+      c.beginPath(); c.moveTo(wv[i][0] - 9, wv[i][1]); c.quadraticCurveTo(wv[i][0], wv[i][1] - 3, wv[i][0] + 9, wv[i][1]);
+      c.strokeStyle = 'rgba(255,255,255,.65)'; c.lineWidth = 1.8; c.lineCap = 'round'; c.stroke();
+    }
+    c.lineCap = 'butt';
+    // 왼쪽 야자수
+    palmTree(c, 20, 190, 30, 134, 0.9);
+    // 오른쪽 야자수
+    palmTree(c, 312, 200, 300, 148, 0.82);
+    // 브라키오사우루스
+    (function () {
+      var g1 = '#4fa86a', g2 = '#7fd48a', g3 = '#368a56';
+      // 꼬리
+      c.lineCap = 'round';
+      c.beginPath(); c.moveTo(180, 118); c.quadraticCurveTo(152, 112, 138, 96); c.strokeStyle = g1; c.lineWidth = 9; c.stroke();
+      c.lineCap = 'butt';
+      // 다리
+      rrect(c, 183, 130, 13, 44, 6, g3); rrect(c, 215, 130, 13, 44, 6, g3);
+      rrect(c, 179, 168, 20, 7, 3.5, '#2f7d4c'); rrect(c, 213, 168, 20, 7, 3.5, '#2f7d4c');
+      // 몸통
+      ell(c, 206, 118, 34, 22, 0, g1);
+      ell(c, 208, 126, 24, 11, 0, g2);
+      // 목
+      c.lineCap = 'round';
+      c.beginPath(); c.moveTo(226, 110); c.quadraticCurveTo(254, 96, 263, 62); c.strokeStyle = g1; c.lineWidth = 13; c.stroke();
+      c.lineCap = 'butt';
+      // 머리
+      ell(c, 266, 55, 11, 7, -0.12, g1);
+      circ(c, 268, 52.5, 2.1, '#ffffff'); circ(c, 268.9, 52.5, 1.05, '#143020');
+      circ(c, 275.2, 53.8, 0.9, '#2a6a40');
+      c.beginPath(); c.arc(271, 58, 5, 0.1 * Math.PI, 0.75 * Math.PI); c.strokeStyle = '#2a6a40'; c.lineWidth = 1.4; c.stroke();
+      // 등 점무늬
+      circ(c, 198, 108, 3, '#3b8f5a'); circ(c, 212, 101, 2.6, '#3b8f5a'); circ(c, 190, 118, 2.2, '#3b8f5a'); circ(c, 220, 114, 2.2, '#3b8f5a');
+      // 입에 문 나뭇잎 (차이 1)
+      if (!d.has(1)) {
+        line(c, 274, 58, 284, 55, 1.8, '#2f7d4c');
+        ell(c, 289, 53, 6.2, 3.3, -0.45, '#7be07b');
+        line(c, 284, 55.5, 293, 51, 1, 'rgba(20,80,30,.5)');
+      }
+    })();
+    // 티라노사우루스
+    (function () {
+      var r1 = '#e0653f', r2 = '#ff9a70', r3 = '#b0462a';
+      // 꼬리
+      c.lineCap = 'round';
+      c.beginPath(); c.moveTo(96, 158); c.quadraticCurveTo(72, 150, 54, 132); c.strokeStyle = r1; c.lineWidth = 11; c.stroke();
+      c.lineCap = 'butt';
+      // 뒷다리
+      rrect(c, 116, 168, 11, 30, 5, r3); rrect(c, 113, 192, 19, 8, 4, r3);
+      // 몸통
+      ell(c, 112, 158, 22, 17, 0, r1);
+      ell(c, 117, 164, 12, 9, 0, r2);
+      // 앞다리
+      rrect(c, 102, 174, 12, 28, 5, r1); rrect(c, 99, 196, 20, 8, 4, r1);
+      // 작은 팔
+      line(c, 128, 154, 136, 160, 4.2, r1); line(c, 136, 160, 133, 165, 3.4, r1);
+      // 머리
+      ell(c, 130, 136, 14, 11, -0.25, r1);
+      // 입 + 아래턱
+      poly(c, [[134, 140], [152, 136], [148, 148], [136, 148]], '#7a2a1e');
+      poly(c, [[134, 140], [138, 131], [153, 134], [152, 137]], r1);
+      poly(c, [[142, 137], [144, 142], [146, 136.5]], '#fff7ea');
+      poly(c, [[147, 136.5], [149, 141], [151, 136]], '#fff7ea');
+      // 눈
+      circ(c, 138, 130.5, 2.2, '#ffffff'); circ(c, 139, 130.5, 1.1, '#141414');
+      // 등가시 (차이 2)
+      if (!d.has(2)) {
+        poly(c, [[92, 148], [90, 137], [99, 146]], '#ffd166');
+        poly(c, [[102, 144], [103, 131], [111, 143]], '#ffd166');
+        poly(c, [[113, 143], [117, 131], [122, 144]], '#ffd166');
+      }
+    })();
+    // 익룡 (차이 3)
+    if (!d.has(3)) {
+      c.save(); c.translate(184, 40);
+      c.beginPath(); c.moveTo(0, 2); c.quadraticCurveTo(-14, -12, -25, -4); c.quadraticCurveTo(-16, -5, -10, 4); c.closePath();
+      c.fillStyle = '#4a2c52'; c.fill();
+      c.beginPath(); c.moveTo(0, 2); c.quadraticCurveTo(14, -12, 25, -4); c.quadraticCurveTo(16, -5, 10, 4); c.closePath(); c.fill();
+      ell(c, 0, 3, 5, 4, 0, '#4a2c52');
+      circ(c, 4, 1, 3.2, '#4a2c52');
+      poly(c, [[6, 0], [15, 2.5], [6, 4]], '#f0a24a');
+      poly(c, [[2, -1], [-1, -7], [4, -2]], '#4a2c52');
+      c.restore();
+    }
+    // 둥지 + 알
+    ell(c, 164, 214, 27, 8, 0, '#b98a4a');
+    ell(c, 164, 212, 21, 5.5, 0, '#8f6631');
+    drawEgg(c, 149, 205, '#fff3d6', '#ffb04a');
+    drawEgg(c, 160, 202, '#ffe9c4', '#7fd48a');
+    if (!d.has(4)) drawEgg(c, 174, 205, '#fff3d6', '#ff8f6b');
+    // 화석 바위
+    ell(c, 246, 220, 26, 12, 0, '#8a8f9c');
+    ell(c, 246, 216, 18, 8, 0, '#a7adba');
+    c.beginPath();
+    for (i = 0; i <= 40; i++) { var fa = i * 0.34, fr = 1.5 + i * 0.16; var fx = 246 + Math.cos(fa) * fr, fy = 216 + Math.sin(fa) * fr; if (i) c.lineTo(fx, fy); else c.moveTo(fx, fy); }
+    c.strokeStyle = '#5b6170'; c.lineWidth = 2; c.lineCap = 'round'; c.stroke(); c.lineCap = 'butt';
+    // 풀숲
+    var tufts = [[88, 228], [130, 232], [206, 236], [300, 226], [22, 230]];
+    for (i = 0; i < tufts.length; i++) {
+      line(c, tufts[i][0], tufts[i][1], tufts[i][0] - 4, tufts[i][1] - 7, 1.8, '#2f7d4c');
+      line(c, tufts[i][0], tufts[i][1], tufts[i][0], tufts[i][1] - 9, 1.8, '#3fa45c');
+      line(c, tufts[i][0], tufts[i][1], tufts[i][0] + 4, tufts[i][1] - 7, 1.8, '#2f7d4c');
+    }
+  }
+
+  /* ════════════════════════════════════════════
+     STAGE 6 · 별빛 캠핑장
+     차이: 0 보름달 · 1 별자리 · 2 텐트 깃발 · 3 마시멜로 · 4 부엉이
+     ════════════════════════════════════════════ */
+  var CAMP_STARS = [[16, 20, 1.1, .8], [34, 66, 1, .6], [52, 28, .9, .7], [120, 14, 1.2, .8], [146, 52, .9, .6], [162, 26, 1, .75], [186, 64, 1.1, .7], [204, 18, .9, .6], [224, 52, 1, .7], [244, 74, .9, .55], [300, 56, 1.2, .8], [310, 24, 1, .7], [268, 88, .9, .6], [140, 84, 1, .6], [104, 92, .9, .6], [176, 96, 1.1, .7], [236, 20, .8, .5], [70, 98, .9, .55], [20, 104, 1, .6], [304, 96, 1, .6], [46, 12, .9, .6], [188, 34, .8, .5], [298, 78, .9, .55], [150, 112, .8, .5]];
+  function pineTree(c, x, top, base, w, col, col2) {
+    // 줄기
+    rrect(c, x - 3, base - 16, 6, 18, 2, '#3a2416');
+    // 잎 3단
+    for (var k = 0; k < 3; k++) {
+      var y0 = top + k * (base - top - 18) / 3, y1 = top + (k + 1) * (base - top - 12) / 3 + 6;
+      poly(c, [[x, y0], [x + w * (0.62 + k * 0.19), y1], [x - w * (0.62 + k * 0.19), y1]], col);
+      poly(c, [[x, y0], [x + w * (0.62 + k * 0.19), y1], [x + w * 0.1, y1]], col2);
+    }
+  }
+  function drawBar(c, a, b, r, col) {
+    var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+    var nx = -dy / L * r, ny = dx / L * r;
+    poly(c, [[a[0] + nx, a[1] + ny], [a[0] - nx, a[1] - ny], [b[0] - nx, b[1] - ny], [b[0] + nx, b[1] + ny]], col);
+  }
+  function drawCamp(c, d) {
+    var i;
+    // 밤하늘
+    c.fillStyle = vgrad(c, 0, 200, [[0, '#070d36'], [0.5, '#132168'], [1, '#27397e']]);
+    c.fillRect(0, 0, W, H);
+    // 은하수
+    c.save(); c.globalAlpha = 0.14; c.fillStyle = '#9db8ff';
+    c.beginPath(); c.ellipse(150, 76, 150, 16, -0.28, 0, Math.PI * 2); c.fill(); c.restore();
+    // 별
+    for (i = 0; i < CAMP_STARS.length; i++) {
+      c.globalAlpha = CAMP_STARS[i][3]; circ(c, CAMP_STARS[i][0], CAMP_STARS[i][1], CAMP_STARS[i][2], '#ffffff');
+    }
+    c.globalAlpha = 1;
+    // 별자리 (차이 1)
+    var cp = [[70, 56], [82, 44], [94, 46], [104, 34], [118, 36], [124, 48], [112, 58]];
+    if (!d.has(1)) {
+      c.beginPath();
+      for (i = 0; i < cp.length; i++) { if (i) c.lineTo(cp[i][0], cp[i][1]); else c.moveTo(cp[i][0], cp[i][1]); }
+      c.strokeStyle = 'rgba(170,205,255,.85)'; c.lineWidth = 2; c.lineJoin = 'round'; c.stroke();
+    }
+    for (i = 0; i < cp.length; i++) {
+      if (i === 4) {
+        if (!d.has(1)) { starPath(c, cp[i][0], cp[i][1], 7, 5, 0.45); c.fillStyle = '#ffe58a'; c.fill(); }
+        else circ(c, cp[i][0], cp[i][1], 2, '#ffffff');
+      } else circ(c, cp[i][0], cp[i][1], 2.3, '#dbe8ff');
+    }
+    // 달 (차이 0: 초승달 vs 보름달)
+    circ(c, 268, 40, 27, 'rgba(255,240,170,.16)');
+    if (d.has(0)) {
+      circ(c, 268, 40, 14, '#f7e7a0');
+      circ(c, 263, 36, 3.4, 'rgba(210,180,110,.5)'); circ(c, 272, 44, 4.2, 'rgba(210,180,110,.42)'); circ(c, 274, 34, 2.2, 'rgba(210,180,110,.45)');
+    } else {
+      c.beginPath();
+      c.arc(268, 40, 14, 0.205, 4.689, false);
+      c.arc(274, 35, 11, 4.100, 0.795, true);
+      c.closePath(); c.fillStyle = '#fff4b8'; c.fill();
+    }
+    // 땅
+    c.beginPath(); c.moveTo(0, 198); c.bezierCurveTo(90, 186, 210, 188, 320, 198); c.lineTo(320, 240); c.lineTo(0, 240); c.closePath();
+    c.fillStyle = vgrad(c, 186, 240, [[0, '#1e4a48'], [1, '#102c34']]); c.fill();
+    // 소나무 (왼쪽/오른쪽)
+    pineTree(c, 20, 118, 206, 26, '#123a38', '#1a4d48');
+    pineTree(c, 302, 104, 208, 30, '#123a38', '#1a4d48');
+    // 부엉이 가지
+    drawBar(c, [240, 158], [294, 152], 2.6, '#3a2416');
+    // 텐트
+    (function () {
+      var tx = 78, base = 212, apex = 128;
+      ell(c, tx, base + 2, 62, 9, 0, 'rgba(4,10,40,.4)');
+      poly(c, [[tx - 58, base], [tx, apex], [tx + 58, base]], vgrad(c, apex, base, [[0, '#ffb347'], [1, '#e07a1f']]));
+      poly(c, [[tx, apex], [tx + 58, base], [tx + 16, base]], 'rgba(120,50,0,.28)');
+      poly(c, [[tx - 16, base], [tx, apex + 34], [tx + 16, base]], '#3a2410');
+      line(c, tx, apex + 34, tx, base, 1.6, 'rgba(255,220,150,.35)');
+      line(c, tx - 58, base, tx - 70, base + 6, 1.6, '#d9c9a0');
+      line(c, tx + 58, base, tx + 70, base + 6, 1.6, '#d9c9a0');
+      // 깃대
+      line(c, tx, apex, tx, apex - 22, 2.2, '#f0e2c0');
+      // 깃발 (차이 2)
+      if (!d.has(2)) {
+        poly(c, [[tx + 1, apex - 22], [tx + 16, apex - 17], [tx + 1, apex - 11]], '#ff5f6b');
+      }
+    })();
+    // 랜턴 (텐트 옆)
+    ell(c, 24, 206, 13, 3.6, 0, 'rgba(4,10,40,.4)');
+    rrect(c, 17, 190, 14, 17, 5, '#ffd166');
+    rrect(c, 19, 192, 10, 11, 3.5, '#fff3b0');
+    rrect(c, 15.5, 186, 17, 5, 2.4, '#8a6a3a');
+    c.beginPath(); c.arc(24, 187, 6, Math.PI, 0); c.strokeStyle = '#8a6a3a'; c.lineWidth = 1.8; c.stroke();
+    // 모닥불
+    var fg = c.createRadialGradient(160, 198, 4, 160, 198, 64);
+    fg.addColorStop(0, 'rgba(255,170,70,.4)'); fg.addColorStop(0.5, 'rgba(255,140,60,.15)'); fg.addColorStop(1, 'rgba(255,140,60,0)');
+    c.fillStyle = fg; c.beginPath(); c.arc(160, 198, 64, 0, Math.PI * 2); c.fill();
+    ell(c, 160, 217, 28, 7, 0, '#4a4f66');
+    ell(c, 160, 215, 22, 5, 0, '#2c3048');
+    line(c, 144, 213, 176, 205, 6, '#7a4a24'); line(c, 176, 213, 144, 205, 6, '#8a5a2e');
+    poly(c, [[146, 211], [152, 188], [158, 199], [160, 180], [164, 199], [170, 190], [175, 211]], vgrad(c, 180, 211, [[0, '#ffe066'], [0.55, '#ff9f2e'], [1, '#ff5f2e']]));
+    poly(c, [[154, 211], [158, 196], [160, 188], [163, 197], [167, 211]], '#fff3a0');
+    // 마시멜로 꼬치
+    line(c, 132, 185, 194, 165, 2, '#d9b98a');
+    ell(c, 153, 178.5, 5.4, 4.4, -0.3, '#fff7ea');
+    ell(c, 151.6, 176.8, 2.6, 1.6, -0.3, 'rgba(255,255,255,.7)');
+    if (!d.has(3)) {
+      ell(c, 174, 171.8, 5.4, 4.4, -0.3, '#fff7ea');
+      ell(c, 172.6, 170.1, 2.6, 1.6, -0.3, 'rgba(255,255,255,.7)');
+    }
+    // 부엉이 (차이 4)
+    if (!d.has(4)) {
+      var ox = 266, oy = 140;
+      ell(c, ox, oy + 5, 11.5, 14.5, 0, '#8a6644');
+      ell(c, ox, oy + 8, 7.5, 8.5, 0, '#d9c4a0');
+      ell(c, ox - 9.6, oy + 6, 3.8, 8.6, 0.25, '#6e4d30'); ell(c, ox + 9.6, oy + 6, 3.8, 8.6, -0.25, '#6e4d30');
+      poly(c, [[ox - 9, oy - 8], [ox - 11, oy - 15], [ox - 2, oy - 11]], '#6e4d30');
+      poly(c, [[ox + 9, oy - 8], [ox + 11, oy - 15], [ox + 2, oy - 11]], '#6e4d30');
+      circ(c, ox, oy - 4, 10, '#9a7450');
+      circ(c, ox - 4, oy - 5, 4.2, '#ffe07a'); circ(c, ox + 4, oy - 5, 4.2, '#ffe07a');
+      circ(c, ox - 4, oy - 5, 2, '#1a1208'); circ(c, ox + 4, oy - 5, 2, '#1a1208');
+      poly(c, [[ox - 2, oy - 1], [ox + 2, oy - 1], [ox, oy + 3]], '#ff9f2e');
+      line(c, ox - 5, oy + 17, ox - 5, oy + 20, 2, '#ffcc3d'); line(c, ox + 5, oy + 17, ox + 5, oy + 20, 2, '#ffcc3d');
+    }
+  }
+
+  /* ════════════════════════════════════════════
+     STAGE 7 · 야시장 푸드 거리
+     차이: 0 빠진 홍등 · 1 풍선 색 · 2 시계 · 3 간판 물고기 · 4 강아지
+     ════════════════════════════════════════════ */
+  function drawLantern(c, x, y) {
+    line(c, x, y - 12, x, y - 9, 1.6, '#ffd166');
+    ell(c, x, y, 7.6, 9, 0, '#e63946');
+    ell(c, x, y, 4.4, 8, 0, '#ff6b74');
+    rrect(c, x - 4.4, y - 10.5, 8.8, 3, 1.4, '#ffcc3d');
+    rrect(c, x - 4.4, y + 7.5, 8.8, 3, 1.4, '#ffcc3d');
+    line(c, x, y + 10.5, x, y + 16, 2, '#ffcc3d');
+    ell(c, x, y + 17.5, 2.2, 3.4, 0, '#ffcc3d');
+  }
+  function drawBalloon(c, x, y, r, col) {
+    ell(c, x, y, r * 0.88, r, 0, col);
+    ell(c, x - r * 0.28, y - r * 0.3, r * 0.24, r * 0.36, -0.5, 'rgba(255,255,255,.4)');
+    poly(c, [[x - r * 0.2, y + r * 0.9], [x + r * 0.2, y + r * 0.9], [x, y + r * 1.12]], col);
+  }
+  function drawMarket(c, d) {
+    var i;
+    // 밤하늘
+    c.fillStyle = vgrad(c, 0, 132, [[0, '#101650'], [0.55, '#282a80'], [1, '#5a3590']]);
+    c.fillRect(0, 0, W, 132);
+    // 별
+    var st = [[24, 14, 1], [58, 22, .9], [96, 12, 1.1], [134, 18, .8], [206, 16, 1], [250, 12, 1], [286, 22, .9], [312, 42, .8], [40, 44, .8], [126, 34, .8], [290, 62, .8]];
+    c.globalAlpha = 0.8;
+    for (i = 0; i < st.length; i++) circ(c, st[i][0], st[i][1], st[i][2], '#ffffff');
+    c.globalAlpha = 1;
+    // 뒷 건물 실루엣
+    poly(c, [[0, 132], [0, 84], [36, 84], [36, 66], [74, 66], [74, 96], [110, 96], [110, 60], [150, 60], [150, 90], [192, 90], [192, 70], [236, 70], [236, 50], [268, 50], [268, 84], [300, 84], [300, 66], [320, 66], [320, 132]], '#1c1f66');
+    for (i = 0; i < 9; i++) {
+      var wx = 12 + i * 34, wy = 74 + (i % 3) * 8;
+      rrect(c, wx, wy, 10, 8, 2, i % 2 ? 'rgba(255,214,120,.55)' : 'rgba(255,170,120,.4)');
+    }
+    // 거리 바닥
+    c.fillStyle = vgrad(c, 150, 240, [[0, '#3a2f6a'], [1, '#221a48']]);
+    c.fillRect(0, 150, W, 90);
+    // 홍등 줄
+    c.beginPath(); c.moveTo(-4, 26); c.quadraticCurveTo(160, 48, 324, 26); c.strokeStyle = 'rgba(255,220,170,.55)'; c.lineWidth = 1.6; c.stroke();
+    var lant = [[28, 30], [66, 33], [104, 37], [198, 37], [268, 32], [304, 29]];
+    for (i = 0; i < lant.length; i++) {
+      line(c, lant[i][0], lant[i][1], lant[i][0], lant[i][1] + 6, 1.4, 'rgba(255,220,170,.65)');
+      drawLantern(c, lant[i][0], lant[i][1] + 14);
+    }
+    // 230 자리 홍등 (차이 0)
+    line(c, 230, 35, 230, 40, 1.4, 'rgba(255,220,170,.65)');
+    if (!d.has(0)) drawLantern(c, 230, 47);
+    // 왼쪽 부스 (붕어빵)
+    rrect(c, 6, 132, 112, 72, 8, vgrad(c, 132, 204, [[0, '#8a3f5a'], [1, '#5a2440']]));
+    rrect(c, 14, 176, 96, 20, 5, 'rgba(255,220,190,.16)');
+    for (i = 0; i < 7; i++) {
+      var ax = 6 + i * 16;
+      poly(c, [[ax, 132], [ax + 16, 132], [ax + 14, 116], [ax + 2, 116]], i % 2 ? '#fff4e0' : '#ff5f6b');
+    }
+    rrect(c, 4, 112, 116, 5.5, 2.7, '#ffd9a0');
+    // 간판 (차이 3: 물고기 그림)
+    rrect(c, 38, 148, 72, 28, 6, '#fff3d6', '#e0a24a', 2);
+    c.fillStyle = '#7a2a1e'; c.font = '400 9px Jua, Arial, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.fillText('붕어빵', 79, 163);
+    if (!d.has(3)) drawFish(c, 66, 163, 0.95, '#ff5f4a', 1);
+    // 풍선 (차이 1)
+    line(c, 36, 118, 29, 94, 1.2, 'rgba(255,255,255,.55)');
+    line(c, 36, 118, 44, 86, 1.2, 'rgba(255,255,255,.55)');
+    line(c, 36, 118, 38, 108, 1.2, 'rgba(255,255,255,.55)');
+    drawBalloon(c, 28, 86, 10, '#4b8bff');
+    drawBalloon(c, 44, 76, 11, d.has(1) ? '#35d98a' : '#ff5f6b');
+    drawBalloon(c, 38, 100, 9, '#ffcc3d');
+    // 가운데 부스 (타코야키)
+    rrect(c, 122, 136, 92, 68, 8, vgrad(c, 136, 204, [[0, '#2a4a9a'], [1, '#1a2c66']]));
+    rrect(c, 130, 176, 76, 20, 5, 'rgba(200,225,255,.14)');
+    for (i = 0; i < 6; i++) {
+      var bx = 122 + i * 15.34;
+      poly(c, [[bx, 136], [bx + 15.34, 136], [bx + 13.6, 120], [bx + 1.7, 120]], i % 2 ? '#ffe28a' : '#3d7bff');
+    }
+    rrect(c, 120, 116, 96, 5.5, 2.7, '#ffe9b0');
+    c.fillStyle = 'rgba(255,243,214,.88)'; c.font = '400 11px Jua, Arial, sans-serif'; c.textAlign = 'center'; c.fillText('타코야키', 168, 158);
+    // 시계 기둥 + 시계 (차이 2)
+    line(c, 168, 62, 168, 116, 4, '#c9a25a');
+    if (!d.has(2)) {
+      circ(c, 168, 44, 18, '#8a5a2e');
+      circ(c, 168, 44, 15, '#fff3c0');
+      for (i = 0; i < 12; i++) { var ca = i * Math.PI / 6; line(c, 168 + Math.cos(ca) * 11.4, 44 + Math.sin(ca) * 11.4, 168 + Math.cos(ca) * 13.4, 44 + Math.sin(ca) * 13.4, i % 3 === 0 ? 1.8 : 1, '#8a5a2e'); }
+      line(c, 168, 44, 168, 35, 2.4, '#5c3218');
+      line(c, 168, 44, 176, 44, 2, '#5c3218');
+      circ(c, 168, 44, 2, '#ffcc3d');
+    }
+    // 오른쪽 부스
+    rrect(c, 220, 134, 94, 70, 8, vgrad(c, 134, 204, [[0, '#1f7a6a'], [1, '#12524a']]));
+    rrect(c, 228, 176, 78, 20, 5, 'rgba(220,255,240,.14)');
+    for (i = 0; i < 6; i++) {
+      var cx2 = 220 + i * 15.67;
+      poly(c, [[cx2, 134], [cx2 + 15.67, 134], [cx2 + 13.9, 119], [cx2 + 1.8, 119]], i % 2 ? '#7ff0d2' : '#1a8a76');
+    }
+    rrect(c, 218, 115, 98, 5.5, 2.7, '#b9fff0');
+    c.fillStyle = 'rgba(255,255,255,.85)'; c.font = '400 11px Jua, Arial, sans-serif'; c.textAlign = 'center'; c.fillText('호떡', 268, 162);
+    // 테이블 + 타코야키 접시
+    rrect(c, 118, 204, 92, 8, 4, '#c98a4a');
+    line(c, 126, 212, 126, 232, 4, '#8a5a2e'); line(c, 202, 212, 202, 232, 4, '#8a5a2e');
+    ell(c, 158, 201, 18, 5.5, 0, '#fff7ea');
+    circ(c, 150, 197, 4.4, '#b5651d'); circ(c, 158, 195.5, 4.4, '#b5651d'); circ(c, 166, 197, 4.4, '#b5651d');
+    circ(c, 154, 194, 1.4, '#7be07b'); circ(c, 162, 193.5, 1.4, '#7be07b');
+    // 강아지 (차이 4)
+    if (!d.has(4)) {
+      ell(c, 258, 220, 13, 9, 0, '#fff7ea');
+      rrect(c, 248, 220, 4.5, 8, 2, '#fff7ea'); rrect(c, 262, 220, 4.5, 8, 2, '#fff7ea');
+      circ(c, 250, 198, 9.5, '#fff7ea');
+      ell(c, 243, 193, 3.2, 5.2, -0.4, '#e8d9c0'); ell(c, 257, 193, 3.2, 5.2, 0.4, '#e8d9c0');
+      circ(c, 247, 198, 1.4, '#2a2018'); circ(c, 253, 198, 1.4, '#2a2018');
+      circ(c, 250, 202, 2, '#2a2018');
+      rrect(c, 244, 206, 12, 3.4, 1.7, '#e63946');
+      c.beginPath(); c.moveTo(270, 218); c.quadraticCurveTo(276, 212, 273, 206); c.strokeStyle = '#fff7ea'; c.lineWidth = 3.4; c.lineCap = 'round'; c.stroke(); c.lineCap = 'butt';
+    }
+  }
+
+  /* ════════════════════════════════════════════
+     STAGE 8 · 해적의 보물섬
+     차이: 0 해적 깃발 · 1 앵무새 · 2 보물상자 뚜껑 · 3 나침반 · 4 동굴 보물
+     ════════════════════════════════════════════ */
+  function drawPirate(c, d) {
+    var i;
+    // 하늘
+    c.fillStyle = vgrad(c, 0, 116, [[0, '#5fc4ff'], [0.6, '#a8e6ff'], [1, '#fff1c8']]);
+    c.fillRect(0, 0, W, 118);
+    circ(c, 292, 30, 26, 'rgba(255,240,160,.3)');
+    circ(c, 292, 30, 14, '#fff0a0');
+    cloud(c, 30, 30, 0.7, 0.9);
+    cloud(c, 164, 24, 0.55, 0.82);
+    // 바다
+    c.fillStyle = vgrad(c, 108, 240, [[0, '#3fb9e0'], [0.45, '#1a86c8'], [1, '#0d5a9a']]);
+    c.fillRect(0, 108, W, 132);
+    line(c, 0, 110, W, 110, 2, 'rgba(255,255,255,.55)');
+    var wv = [[24, 128, 16], [86, 148, 14], [196, 128, 16], [280, 112, 12], [300, 132, 10], [40, 166, 14], [66, 178, 12], [24, 206, 12], [58, 224, 12], [128, 230, 12], [40, 240, 10]];
+    for (i = 0; i < wv.length; i++) {
+      c.beginPath(); c.moveTo(wv[i][0] - wv[i][2], wv[i][1]); c.quadraticCurveTo(wv[i][0], wv[i][1] - 4, wv[i][0] + wv[i][2], wv[i][1]);
+      c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 2; c.lineCap = 'round'; c.stroke();
+    }
+    c.lineCap = 'butt';
+    // 해적선
+    (function () {
+      line(c, 74, 136, 74, 34, 4, '#5a3a20');
+      // 돛
+      c.beginPath(); c.moveTo(78, 58); c.quadraticCurveTo(112, 74, 104, 104); c.lineTo(78, 104); c.closePath();
+      c.fillStyle = '#fff4e0'; c.fill(); c.strokeStyle = 'rgba(120,90,50,.4)'; c.lineWidth = 1.4; c.stroke();
+      c.beginPath(); c.moveTo(70, 64); c.quadraticCurveTo(40, 80, 46, 104); c.lineTo(70, 104); c.closePath();
+      c.fillStyle = '#ffe9c8'; c.fill(); c.strokeStyle = 'rgba(120,90,50,.35)'; c.lineWidth = 1.4; c.stroke();
+      // 선체
+      c.beginPath(); c.moveTo(18, 118); c.lineTo(126, 118); c.quadraticCurveTo(112, 148, 82, 150); c.lineTo(36, 150); c.quadraticCurveTo(22, 140, 18, 118); c.closePath();
+      c.fillStyle = vgrad(c, 118, 152, [[0, '#9a5a2e'], [1, '#5e3218']]); c.fill();
+      rrect(c, 20, 122, 104, 7, 2, '#c98a3a');
+      circ(c, 44, 136, 4, '#2a1608'); circ(c, 72, 136, 4, '#2a1608'); circ(c, 100, 136, 4, '#2a1608');
+      // 망원경 (갑판 위 장식)
+      rrect(c, 104, 112, 20, 5, 2.4, '#ffcc3d');
+      // 깃발 (차이 0)
+      if (!d.has(0)) {
+        c.beginPath(); c.moveTo(75, 34); c.quadraticCurveTo(84, 32, 92, 38); c.lineTo(92, 50); c.quadraticCurveTo(84, 46, 75, 48); c.closePath();
+        c.fillStyle = '#1a1a28'; c.fill();
+        circ(c, 84, 41, 4.2, '#ffffff');
+        rrect(c, 81.8, 43.4, 4.4, 3.8, 1.2, '#ffffff');
+        circ(c, 82.7, 41, 1.05, '#1a1a28'); circ(c, 85.3, 41, 1.05, '#1a1a28');
+        line(c, 78.5, 49.5, 90, 45.5, 1.2, '#ffffff'); line(c, 78.5, 45.5, 90, 49.5, 1.2, '#ffffff');
+      } else {
+        c.beginPath(); c.moveTo(75, 34); c.quadraticCurveTo(84, 32, 92, 38); c.lineTo(92, 50); c.quadraticCurveTo(84, 46, 75, 48); c.closePath();
+        c.fillStyle = '#ff5f6b'; c.fill();
+      }
+    })();
+    // 섬 모래
+    c.beginPath(); c.moveTo(96, 240); c.bezierCurveTo(112, 208, 132, 176, 176, 162);
+    c.bezierCurveTo(216, 150, 268, 148, 320, 148); c.lineTo(320, 240); c.closePath();
+    c.fillStyle = vgrad(c, 148, 240, [[0, '#ffe7ad'], [1, '#e8b467']]); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 2.4; c.stroke();
+    // 모래 점
+    ell(c, 160, 186, 8, 2.4, 0, 'rgba(200,150,80,.35)'); ell(c, 244, 176, 7, 2.2, 0, 'rgba(200,150,80,.35)'); ell(c, 210, 232, 9, 2.6, 0, 'rgba(200,150,80,.3)');
+    // X 표시
+    line(c, 186, 190, 196, 200, 3, '#c94a3a'); line(c, 196, 190, 186, 200, 3, '#c94a3a');
+    // 바위 언덕 + 동굴
+    poly(c, [[226, 168], [244, 122], [268, 110], [296, 116], [318, 146], [320, 168]], vgrad(c, 110, 170, [[0, '#8a7f96'], [1, '#5a506e']]));
+    ell(c, 280, 128, 10, 4, -0.4, 'rgba(255,255,255,.12)');
+    c.beginPath(); c.moveTo(250, 158); c.lineTo(250, 143); c.arc(264, 143, 14, Math.PI, 0); c.lineTo(278, 158); c.closePath();
+    c.fillStyle = '#1c1630'; c.fill();
+    // 동굴 속 보물 (차이 4)
+    if (!d.has(4)) {
+      c.save();
+      c.beginPath(); c.moveTo(250, 158); c.lineTo(250, 143); c.arc(264, 143, 14, Math.PI, 0); c.lineTo(278, 158); c.closePath(); c.clip();
+      circ(c, 264, 153, 8, '#ffcc3d');
+      circ(c, 256, 154, 4.5, '#ffb02e'); circ(c, 271, 155, 4.5, '#ffd95e');
+      starPath(c, 264, 146, 4.2, 4, 0.42); c.fillStyle = '#fff3b0'; c.fill();
+      c.restore();
+    }
+    // 야자수
+    palmTree(c, 204, 190, 212, 126, 0.85);
+    // 앵무새 (차이 1)
+    if (!d.has(1)) {
+      var px = 218, py = 138;
+      poly(c, [[px - 2, py + 8], [px + 3, py + 8], [px - 5, py + 16], [px - 7, py + 13]], '#3d7bff');
+      ell(c, px, py + 3, 6.8, 10, 0, '#ff5f4a');
+      ell(c, px + 4, py + 4, 3.6, 7, -0.2, '#ffcc3d');
+      circ(c, px + 2, py - 10, 5.8, '#ff5f4a');
+      poly(c, [[px + 2, py - 12], [px - 2, py - 17], [px + 5, py - 15]], '#ffcc3d');
+      poly(c, [[px + 7, py - 12], [px + 12, py - 9], [px + 7, py - 7]], '#ffb02e');
+      circ(c, px + 4, py - 10.5, 1.6, '#ffffff'); circ(c, px + 4.4, py - 10.5, 0.8, '#141414');
+      line(c, px - 1, py + 12, px - 1, py + 15, 1.6, '#7a4a20'); line(c, px + 3, py + 12, px + 3, py + 15, 1.6, '#7a4a20');
+    }
+    // 보물상자 (차이 2)
+    (function () {
+      var cx = 150, cy = 204;
+      ell(c, cx, cy + 16, 30, 6, 0, 'rgba(90,60,20,.32)');
+      rrect(c, cx - 22, cy - 6, 44, 24, 5, '#9a5a2e');
+      rrect(c, cx - 22, cy - 6, 44, 7, 5, '#b97640');
+      rrect(c, cx - 22, cy + 4, 44, 5, 2, '#ffcc3d');
+      rrect(c, cx - 4, cy + 6, 8, 16, 2, '#ffcc3d');
+      if (!d.has(2)) {
+        poly(c, [[cx - 22, cy - 6], [cx - 20, cy - 16], [cx + 20, cy - 16], [cx + 22, cy - 6]], '#b97640');
+        rrect(c, cx - 20, cy - 16, 40, 4, 2, '#ffcc3d');
+        circ(c, cx - 10, cy - 8, 6, '#ffcc3d'); circ(c, cx + 4, cy - 9, 6.5, '#ffe07a'); circ(c, cx + 14, cy - 7, 5, '#ffcc3d');
+        starPath(c, cx, cy - 14, 4.2, 4, 0.42); c.fillStyle = '#fff3b0'; c.fill();
+      } else {
+        rrect(c, cx - 22, cy - 12, 44, 9, 4, '#b97640');
+        rrect(c, cx - 22, cy - 12, 44, 3.4, 2, '#d9915a');
+        rrect(c, cx - 5, cy - 13, 10, 9, 2.5, '#ffcc3d');
+        circ(c, cx, cy - 8, 2, '#7a4a10');
+      }
+    })();
+    // 망원경 (모래 위 장식)
+    line(c, 200, 230, 194, 238, 2.4, '#8a5a2e'); line(c, 200, 230, 206, 238, 2.4, '#8a5a2e');
+    c.save(); c.translate(200, 222); c.rotate(-0.5); rrect(c, -12, -3.4, 24, 6.8, 3, '#ffcc3d'); rrect(c, 8, -4.4, 5, 8.8, 2, '#c98a3a'); c.restore();
+    // 나침반 (차이 3)
+    if (!d.has(3)) {
+      var kx = 282, ky = 214;
+      circ(c, kx, ky, 12, '#c98a3a');
+      circ(c, kx, ky, 9.5, '#fff7ea');
+      poly(c, [[kx, ky - 8], [kx + 3, ky], [kx - 3, ky]], '#e63946');
+      poly(c, [[kx, ky + 8], [kx + 3, ky], [kx - 3, ky]], '#3d7bff');
+      circ(c, kx, ky, 1.8, '#c98a3a');
+    }
+  }
+
   /* ── 스테이지 데이터 ────────────────────────── */
   var STAGES = [
     {
@@ -711,6 +1239,46 @@
         { x: 164, y: 60, r: 27, name: '창문 밖 달' },
         { x: 102, y: 76, r: 23, name: '벽에 걸린 열쇠' }
       ]
+    },
+    {
+      id: 5, name: '공룡 탐험 계곡', sub: 'DINO VALLEY', draw: drawDino,
+      spots: [
+        { x: 66, y: 24, r: 16, name: '화산 연기' },
+        { x: 285, y: 56, r: 15, name: '입에 문 나뭇잎' },
+        { x: 106, y: 141, r: 20, name: '티라노 등가시' },
+        { x: 184, y: 40, r: 28, name: '하늘의 익룡' },
+        { x: 174, y: 205, r: 13, name: '둥지의 알 하나' }
+      ]
+    },
+    {
+      id: 6, name: '별빛 캠핑장', sub: 'STARLIGHT CAMP', draw: drawCamp,
+      spots: [
+        { x: 268, y: 40, r: 24, name: '초승달과 보름달' },
+        { x: 96, y: 44, r: 34, name: '이어진 별자리' },
+        { x: 86, y: 112, r: 15, name: '텐트 위 깃발' },
+        { x: 174, y: 170, r: 13, name: '모닥불 마시멜로' },
+        { x: 266, y: 142, r: 25, name: '가지 위 부엉이' }
+      ]
+    },
+    {
+      id: 7, name: '야시장 푸드 거리', sub: 'NIGHT MARKET', draw: drawMarket,
+      spots: [
+        { x: 230, y: 47, r: 23, name: '빠진 홍등' },
+        { x: 44, y: 76, r: 16, name: '바뀐 풍선 색' },
+        { x: 168, y: 44, r: 20, name: '부스 위 시계' },
+        { x: 66, y: 163, r: 17, name: '간판 속 물고기' },
+        { x: 257, y: 205, r: 26, name: '길가의 강아지' }
+      ]
+    },
+    {
+      id: 8, name: '해적의 보물섬', sub: 'PIRATE TREASURE ISLAND', draw: drawPirate,
+      spots: [
+        { x: 83, y: 42, r: 16, name: '해적선 해골 깃발' },
+        { x: 218, y: 138, r: 20, name: '야자나무 앵무새' },
+        { x: 150, y: 193, r: 26, name: '열린 보물상자' },
+        { x: 282, y: 214, r: 16, name: '모래 위 나침반' },
+        { x: 264, y: 143, r: 22, name: '동굴 속 보물' }
+      ]
     }
   ];
   var N_DIFF = 5;
@@ -729,18 +1297,19 @@
 
   /* ── 스테이지 목록 ──────────────────────────── */
   function spotList() {
-    var total = 0, i;
-    for (i = 1; i <= 4; i++) total += Math.min(3, store.num('spot:' + i, 0));
+    var total = 0, i, max = STAGES.length * 3;
+    for (i = 0; i < STAGES.length; i++) total += Math.min(3, store.num('spot:' + STAGES[i].id, 0));
     var html = '<div class="scr">' + HBA.topHTML('틀린그림찾기', true) +
-      '<p class="sp-lead"><span>두 그림에서 다른 곳 <b>5군데</b>를 찾아 눌러!</span><span style="margin-left:auto">⭐ <b>' + total + '</b>/12</span></p>' +
+      '<p class="sp-lead"><span>두 그림에서 다른 곳 <b>5군데</b>를 찾아 눌러!</span><span style="margin-left:auto">⭐ <b>' + total + '</b>/' + max + '</span></p>' +
       '<div class="sp-list">';
     for (i = 0; i < STAGES.length; i++) {
       var s = Math.min(3, store.num('spot:' + STAGES[i].id, 0));
       html += '<button class="sp-card" type="button" data-stage="' + STAGES[i].id + '">' +
         '<span class="sp-thumb"><canvas width="184" height="138" data-thumb="' + i + '"></canvas></span>' +
-        '<span class="sp-meta"><span class="n">STAGE ' + STAGES[i].id + '</span><span class="t">' + STAGES[i].name + '</span>' +
-        '<span class="stars">' + HBA.starsHTML(s, false) + '</span><span class="s">' + (s > 0 ? '클리어! 다시 해도 좋아' : '아직 안 찾아봤어') + '</span></span>' +
-        '<span class="sp-chev">›</span></button>';
+        '<span class="sp-meta"><span class="sp-top"><span class="n">STAGE ' + STAGES[i].id + '</span>' +
+        '<span class="stars">' + HBA.starsHTML(s, false) + '</span></span>' +
+        '<span class="t">' + STAGES[i].name + '</span><span class="s">' + (s > 0 ? '클리어! 다시 해도 좋아' : '아직 안 찾아봤어') + '</span></span>' +
+        '</button>';
     }
     html += '</div></div>';
     var node = HBA.el(html);

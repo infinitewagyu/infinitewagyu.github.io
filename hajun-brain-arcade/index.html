@@ -90,7 +90,10 @@ button:active{transform:translateY(1px)}
 .hero .sfxbtn{position:absolute; top:0; right:0}
 .hero .pad{position:absolute; top:0; left:0; width:44px; height:44px}
 
-.lvl{position:relative; padding:11px 14px 12px; display:flex; flex-direction:column; gap:8px}
+.lvl{position:relative; width:100%; padding:11px 14px 9px; display:flex; flex-direction:column; gap:8px; text-align:left; color:inherit; font:inherit; cursor:pointer; -webkit-appearance:none; appearance:none}
+.lvl:active{transform:translateY(1px); background:linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.08))}
+.lvl-more{display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:11.5px; font-weight:800; color:var(--mint); letter-spacing:.1px; line-height:1.25}
+.lvl-more b{font-family:var(--t); font-weight:400; font-size:17px; line-height:1}
 .lvl-top{display:flex; align-items:center; gap:10px}
 .lvl-badge{width:50px; height:50px; flex:0 0 50px; border-radius:16px; background:linear-gradient(160deg,#ffe07a,#ffb31a 70%,#e89400);
   color:var(--gold-ink); display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;
@@ -130,34 +133,39 @@ button:active{transform:translateY(1px)}
 
 /* 칭호 사다리 */
 .ladder{padding:10px 12px}
-.ldr-h{font-family:var(--t); font-size:14px; line-height:1.2; margin-bottom:6px; display:flex; align-items:center; gap:6px}
+.ldr-h{font-family:var(--t); font-size:14px; line-height:1.2; margin-bottom:4px; display:flex; align-items:center; gap:6px}
 .ldr-h small{font-family:var(--b); font-size:11px; color:var(--sub2); font-weight:700}
 .ladder ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px}
-.ladder li{display:flex; align-items:center; gap:8px; padding:3px 9px; min-height:28px; border-radius:11px; background:rgba(4,12,60,.26); font-size:12px; color:var(--sub)}
-.ladder li i{font-style:normal; font-size:14px; line-height:1}
-.ladder li b{font-family:var(--t); font-weight:400; font-size:14px; color:#fff}
-.ladder li .th{margin-left:auto; font-size:11px; color:var(--sub2)}
-.ladder li em{font-style:normal; font-size:10.5px; font-weight:800; letter-spacing:.3px; padding:2px 7px; border-radius:99px; background:rgba(255,255,255,.09); color:var(--sub2); min-width:52px; text-align:center}
+.ladder li{padding:0; border-radius:12px; background:rgba(4,12,60,.26); color:var(--sub)}
+.lrow{display:flex; align-items:center; gap:8px; width:100%; min-height:44px; padding:4px 9px; border:none; border-radius:12px; background:transparent; color:inherit; font:inherit; font-size:12px; text-align:left; cursor:pointer; -webkit-appearance:none; appearance:none}
+.lrow:active{background:rgba(255,255,255,.12)}
+.lrow i{font-style:normal; font-size:14px; line-height:1}
+.lrow b{font-family:var(--t); font-weight:400; font-size:14px; color:#fff}
+.lrow .th{margin-left:auto; font-size:11px; color:var(--sub2)}
+.lrow em{font-style:normal; font-size:10.5px; font-weight:800; letter-spacing:.3px; padding:2px 7px; border-radius:99px; background:rgba(255,255,255,.09); color:var(--sub2); min-width:52px; text-align:center}
+.lrow .chev{font-family:var(--t); font-size:17px; color:var(--mint); line-height:1; width:8px; margin-left:-2px; text-align:center}
 .ladder li.cur{background:linear-gradient(90deg, rgba(255,204,61,.26), rgba(255,204,61,.07)); box-shadow:inset 0 0 0 1px rgba(255,204,61,.55)}
 .ladder li.cur b{color:#ffe9a6}
 .ladder li.cur em{background:var(--gold); color:var(--gold-ink)}
 .ladder li.done em{background:rgba(53,227,194,.2); color:var(--mint)}
 
 /* ── 틀린그림찾기 ─────────────────────── */
-.sp-list{display:flex; flex-direction:column; gap:9px; flex:1; min-height:0}
-.sp-lead{font-size:12.5px; color:var(--sub); margin:0 2px 1px; display:flex; align-items:center; gap:6px}
+.sp-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; align-content:start; padding-bottom:4px}
+.sp-lead{font-size:12.5px; color:var(--sub); margin:0 2px 6px; display:flex; align-items:center; gap:6px}
 .sp-lead b{color:var(--gold); font-family:var(--t); font-weight:400; font-size:14px}
-.sp-card{display:grid; grid-template-columns:92px 1fr 16px; align-items:center; gap:11px; text-align:left; padding:8px; border-radius:18px;
+.sp-card{display:flex; flex-direction:column; align-items:stretch; gap:5px; min-width:0; text-align:left; padding:6px; border-radius:18px;
   border:1px solid var(--line); background:linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.05)); cursor:pointer; color:#fff}
-.sp-card:active{transform:translateY(1px)}
-.sp-thumb{width:92px; height:69px; border-radius:12px; overflow:hidden; box-shadow:0 0 0 1.5px rgba(255,255,255,.28), 0 4px 10px rgba(3,10,60,.35); background:#0b1e6e}
-.sp-thumb canvas{display:block; width:100%; height:100%}
-.sp-meta{min-width:0; display:flex; flex-direction:column; gap:2px}
-.sp-meta .n{font-size:10.5px; font-weight:800; letter-spacing:1.4px; color:var(--mint)}
-.sp-meta .t{font-family:var(--t); font-size:17px; line-height:1.15}
-.sp-meta .s{font-size:11.5px; color:var(--sub2)}
-.sp-meta .stars{margin-top:3px}
-.sp-chev{font-size:22px; color:var(--mint); font-family:var(--t)}
+.sp-card:active{transform:translateY(1px); background:rgba(255,255,255,.16)}
+.sp-thumb{display:block; width:100%; aspect-ratio:16/10; border-radius:12px; overflow:hidden; box-shadow:0 0 0 1.5px rgba(255,255,255,.28), 0 4px 10px rgba(3,10,60,.35); background:#0b1e6e}
+.sp-thumb canvas{display:block; width:100%; height:100%; object-fit:cover}
+.sp-meta{min-width:0; display:flex; flex-direction:column; gap:1px; padding:0 2px 1px}
+.sp-meta .n{font-size:10px; font-weight:800; letter-spacing:1.3px; color:var(--mint)}
+.sp-meta .sp-top{display:flex; align-items:center; justify-content:space-between; gap:4px}
+.sp-meta .t{font-family:var(--t); font-size:15px; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sp-meta .s{font-size:10.5px; color:var(--sub2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sp-meta .stars{line-height:1}
+.sp-meta .stars .st{font-size:12px}
+.sp-chev{display:none}
 
 .spot{flex:1; min-height:0; display:flex; flex-direction:column; gap:6px}
 .hud{display:flex; align-items:center; gap:8px; min-height:36px; flex:0 0 auto}
@@ -321,6 +329,85 @@ button:active{transform:translateY(1px)}
 .toast{position:fixed; left:50%; top:52px; transform:translate(-50%,-10px); z-index:60; background:rgba(6,16,70,.94); color:#fff; font-size:13px;
   padding:9px 16px; border-radius:99px; border:1px solid var(--line2); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; white-space:nowrap; max-width:90vw; overflow:hidden; text-overflow:ellipsis}
 .toast.on{opacity:1; transform:translate(-50%,0)}
+/* ── 논리 퍼즐 머리말 (? 하는 법) ──────── */
+.pz-head{display:flex; gap:6px; align-items:stretch; flex:0 0 auto; margin-bottom:8px}
+.pz-head .tabs{flex:1; min-width:0}
+.helpbtn{flex:0 0 auto; min-height:44px; border-radius:14px; border:1px solid rgba(255,204,61,.55); background:rgba(255,204,61,.16); color:#ffe9a6;
+  font-family:var(--t); font-size:13px; padding:0 10px; cursor:pointer; white-space:nowrap; display:flex; align-items:center; gap:4px}
+.helpbtn:active{background:rgba(255,204,61,.28)}
+.pz-body{flex:1; min-height:0; display:flex; flex-direction:column; gap:8px}
+
+/* ── 모달 공통(스크롤) ─────────────────── */
+.modal .sheet{max-height:calc(100dvh - 28px); overflow-y:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+.modal .sheet::-webkit-scrollbar{display:none}
+.modal{padding:14px}
+
+/* ── 내 두뇌 리포트 & 칭호 도감 ────────── */
+.rep{text-align:left}
+.rep-head{text-align:center}
+.rep-big{font-size:40px; line-height:1}
+.rep-head h3{margin:4px 0 2px; font-family:var(--t); font-weight:400; font-size:22px}
+.rep-tag{margin:0; font-size:11.5px; font-weight:700; color:var(--sub2); letter-spacing:.4px}
+.rep-desc{margin:4px 0 0; font-size:12.5px; color:var(--sub)}
+.rep-next{margin:10px 0 0; padding:8px 10px; border-radius:13px; background:rgba(255,204,61,.14); border:1px solid rgba(255,204,61,.42); font-size:12px; color:#ffe9a6; text-align:center; line-height:1.35}
+.rep-next b{color:var(--gold); font-family:var(--t); font-weight:400; font-size:14px}
+.rep-sec-h{margin:12px 2px 5px; font-family:var(--t); font-size:13px; color:var(--sub2); letter-spacing:.3px}
+.rep-row{display:flex; align-items:center; gap:8px; padding:6px 9px; border-radius:13px; background:rgba(4,12,60,.3); border:1px solid var(--line); margin-bottom:5px}
+.rep-ic{font-size:17px; line-height:1}
+.rep-game{flex:1; min-width:0; display:flex; flex-direction:column; gap:4px}
+.rep-game b{font-family:var(--t); font-weight:400; font-size:13.5px; line-height:1.1}
+.rep-bar{display:block; height:6px; border-radius:99px; background:rgba(4,12,60,.5); overflow:hidden}
+.rep-bar i{display:block; height:100%; border-radius:99px}
+.rep-num{font-family:var(--t); font-size:16px; color:#fff; white-space:nowrap}
+.rep-num small{font-size:11px; color:var(--sub2)}
+.rep-ladder{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px}
+.rep-ladder li{display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:13px; background:rgba(4,12,60,.3); border:1px solid var(--line)}
+.rep-ladder li.cur{background:linear-gradient(90deg, rgba(255,204,61,.26), rgba(255,204,61,.07)); box-shadow:inset 0 0 0 1px rgba(255,204,61,.55)}
+.rep-ladder li.done{background:rgba(53,227,194,.1)}
+.rep-t-ic{font-size:16px; line-height:1}
+.rep-t-txt{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+.rep-t-txt b{font-family:var(--t); font-weight:400; font-size:13.5px; line-height:1.15}
+.rep-t-txt small{font-size:10.5px; color:var(--sub2); line-height:1.25}
+.rep-t-meta{display:flex; flex-direction:column; align-items:flex-end; gap:2px}
+.rep-t-meta i{font-style:normal; font-size:10.5px; color:var(--sub2); white-space:nowrap}
+.rep-t-meta em{font-style:normal; font-size:10px; font-weight:800; padding:2px 7px; border-radius:99px; background:rgba(255,255,255,.1); color:var(--sub2); white-space:nowrap}
+.rep-ladder li.cur .rep-t-meta em{background:var(--gold); color:var(--gold-ink)}
+.rep-ladder li.done .rep-t-meta em{background:rgba(53,227,194,.2); color:var(--mint)}
+.rep .btns{display:flex; gap:8px; margin-top:12px}
+.rep .btns .btn{flex:1}
+
+/* ── 논리 퍼즐 튜토리얼 ────────────────── */
+.tut{text-align:left}
+.tut h3{text-align:center; margin:0 0 8px; font-family:var(--t); font-weight:400; font-size:20px}
+.tut-tabs{display:flex; gap:6px; padding:3px; border-radius:14px; background:rgba(4,12,60,.4); border:1px solid var(--line); margin-bottom:10px}
+.tut-tab{flex:1; min-height:40px; border:none; border-radius:11px; background:transparent; color:var(--sub); font-family:var(--t); font-size:13.5px; cursor:pointer}
+.tut-tab.on{background:linear-gradient(180deg,#4d78ff,#2a52ea); color:#fff; box-shadow:0 2px 0 #14309c}
+.tut-goal-wrap{display:flex; flex-direction:column; align-items:center; gap:4px; margin:2px 0 9px}
+.tut-cap{font-size:11px; font-weight:800; letter-spacing:.6px; color:var(--mint)}
+.tut-goal{display:grid; grid-template-columns:repeat(3,38px); grid-auto-rows:38px; gap:5px}
+.tut-cell{display:grid; place-items:center; border-radius:10px; background:linear-gradient(160deg,#638dff,#2f5af0); color:#fff; font-family:var(--t); font-size:18px; box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35)}
+.tut-cell.blank{background:rgba(4,12,60,.5); color:var(--sub2); box-shadow:inset 0 0 0 1.5px var(--line); font-size:16px}
+.tut-steps{margin:0; padding:0 0 0 18px; display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--sub); line-height:1.42}
+.tut-steps b{color:#fff; font-weight:700}
+.tut-tip{margin:9px 0 0; padding:7px 10px; border-radius:12px; background:rgba(255,204,61,.14); border:1px solid rgba(255,204,61,.4); color:#ffe9a6; font-size:12px; line-height:1.35}
+.tut-exs{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.tut-ex{display:flex; flex-direction:column; gap:4px; padding:7px 8px; border-radius:12px; background:rgba(4,12,60,.32); border:1px solid var(--line); min-width:0}
+.tut-ex-row{display:flex; align-items:center; gap:5px}
+.tut-clue{flex:0 0 auto; min-width:25px; height:22px; padding:0 4px; border-radius:6px; display:grid; place-items:center; font-family:var(--t); font-size:13px; background:rgba(255,255,255,.16); color:#fff; white-space:nowrap; word-spacing:3px}
+.tut-mrow{display:flex; gap:2px}
+.tut-mc{width:16px; height:16px; border-radius:4px; background:rgba(255,255,255,.09); display:grid; place-items:center; font-size:9px; color:rgba(255,210,150,.9); line-height:1}
+.tut-mc.on{background:#35e3c2; box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.tut-extxt{margin:0; font-size:10.5px; color:var(--sub); line-height:1.3}
+.tut-sec{margin:10px 0 4px; font-family:var(--t); font-size:13px; color:var(--sub2)}
+.tut-ops{display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--sub)}
+.tut-ops b{font-family:var(--t); font-weight:400; color:#fff; font-size:13px}
+.tut-dot{display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin:0 2px}
+.tut-dot.on{background:#35e3c2}
+.tut-dot.x{display:inline-grid; place-items:center; font-size:9px; color:#ffd2a0; background:rgba(255,255,255,.1)}
+.tut-dot.off{background:rgba(255,255,255,.12); box-shadow:inset 0 0 0 1.5px var(--line)}
+.tut .btns{display:flex; margin-top:12px}
+.tut .btns .btn{flex:1}
+
 @media (min-height:740px){
   .home{gap:13px; padding-top:14px}
   .hero h1{font-size:29.5px; padding:0 4px}
@@ -329,17 +416,27 @@ button:active{transform:translateY(1px)}
   .g-art{width:56px; height:56px}
   .g-name{font-size:20px}
   .ladder{padding:12px 14px}
-  .ldr-h{margin-bottom:8px}
-  .ladder li{min-height:32px; padding:5px 10px}
+  .ldr-h{margin-bottom:6px}
+  .lrow{min-height:44px; padding:5px 10px}
   .ladder ul{gap:5px}
 }
 @media (max-height:660px){
-  .hero h1{font-size:25px}
-  .home{gap:8px}
-  .game{padding:9px 10px 9px 12px}
-  .g-art{width:46px; height:46px}
-  .game{grid-template-columns:46px 1fr 16px; gap:10px}
-  .lvl{padding:9px 12px 10px}
+  .hero h1{font-size:22px}
+  .hero .sub{font-size:9.5px; letter-spacing:2.6px; margin-top:1px}
+  .home{gap:7px}
+  .lvl{padding:7px 11px 6px; gap:5px}
+  .lvl-badge{width:44px; height:44px; flex:0 0 44px; border-radius:14px}
+  .lvl-badge b{font-size:20px}
+  .lvl-title{font-size:17px}
+  .lvl-next{font-size:11px}
+  .lvl-star b{font-size:20px}
+  .lvl-more{font-size:10.5px}
+  .games{gap:7px}
+  .game{padding:6px 8px 6px 10px; grid-template-columns:40px 1fr 16px; gap:9px}
+  .g-art{width:40px; height:40px}
+  .g-name{font-size:17px}
+  .g-desc{font-size:11px}
+  .g-prog{font-size:10.5px; gap:4px; margin-top:0}
   .top{height:42px}
   .tabs{padding:3px}
   .story{padding:5px 9px; font-size:11.5px; line-height:1.38}
@@ -360,15 +457,19 @@ button:active{transform:translateY(1px)}
   .ms-card{padding:6px 10px 6px 9px}
   .ms-no{width:40px; height:40px; font-size:18px}
   .ms-card{grid-template-columns:40px 1fr auto}
-  .sp-card{padding:6px}
+  .sp-card{padding:5px; gap:3px}
+  .sp-list{gap:7px}
   .sp-lead{margin-bottom:0}
-  .ldr-h{font-size:13px; margin-bottom:4px}
+  .sp-meta .t{font-size:13.5px}
+  .ldr-h{font-size:13px; margin-bottom:1px}
   .ldr-h small{display:none}
-  .ladder{padding:8px 10px}
-  .ladder ul{gap:3px}
-  .ladder li{min-height:24px; padding:2px 8px}
-  .ladder li b{font-size:13px}
-  .home .foot{font-size:11px; padding:0}
+  .ladder{padding:5px 9px}
+  .ladder ul{gap:0}
+  .lrow{min-height:44px; padding:2px 6px; gap:6px}
+  .lrow b{font-size:13px}
+  .home .foot{display:none}
+  .modal{padding:10px}
+  .modal .sheet{padding:16px 14px 14px}
 }
 </style>
 </head>

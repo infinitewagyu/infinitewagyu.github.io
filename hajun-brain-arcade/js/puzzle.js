@@ -103,9 +103,12 @@
     alive = true;
     ensureState();
     var node = HBA.el('<div class="scr">' + HBA.topHTML('논리 퍼즐', true) +
-      '<div class="tabs" role="tablist">' +
-        '<button class="tab" type="button" role="tab" data-tab="slide">숫자 슬라이딩</button>' +
-        '<button class="tab" type="button" role="tab" data-tab="ng">네모로직</button>' +
+      '<div class="pz-head">' +
+        '<div class="tabs" role="tablist">' +
+          '<button class="tab" type="button" role="tab" data-tab="slide">숫자 슬라이딩</button>' +
+          '<button class="tab" type="button" role="tab" data-tab="ng">네모로직</button>' +
+        '</div>' +
+        '<button class="helpbtn" type="button" data-help aria-label="하는 법 보기">? 하는 법</button>' +
       '</div>' +
       '<div class="pz-body"></div>' +
     '</div>');
@@ -120,6 +123,8 @@
       }
     }
     node.addEventListener('click', function (ev) {
+      var h = ev.target.closest('[data-help]');
+      if (h) { Sfx.tap(); openTut(P.tab); return; }
       var t = ev.target.closest('[data-tab]');
       if (!t) return;
       Sfx.tap();
@@ -130,6 +135,11 @@
     paintTabs();
     // 화면에 붙은 뒤(레이아웃 크기를 읽을 수 있을 때) 그리기
     requestAnimationFrame(function () { if (alive && rootNode === node) renderBody(body, false); });
+    // 처음 들어오면 "하는 법"을 한 번 자동으로 보여 준다
+    if (store.get('tut:puzzle', '') !== '1') {
+      store.set('tut:puzzle', '1');
+      setTimeout(function () { if (alive && rootNode === node) openTut(P.tab); }, 280);
+    }
 
     var rzT = 0, resized = false;
     var onRz = function () {
@@ -141,6 +151,70 @@
     node._cleanup = function () { alive = false; window.removeEventListener('resize', onRz); clearTimeout(rzT); };
     return node;
   }
+
+  /* ── ? 하는 법 튜토리얼 ────────────────────── */
+  function tutSlideHTML() {
+    var goal = ['1', '2', '3', '4', '5', '6', '7', '8', ''] .map(function (v) {
+      return v === '' ? '<span class="tut-cell blank">□</span>' : '<span class="tut-cell">' + v + '</span>';
+    }).join('');
+    return '<div class="tut-body">' +
+      '<div class="tut-goal-wrap"><span class="tut-cap">목표 그림</span><div class="tut-goal">' + goal + '</div></div>' +
+      '<ol class="tut-steps">' +
+        '<li><b>빈칸 옆에 있는 숫자만</b> 누를 수 있어요. 누르면 그 숫자가 빈칸 쪽으로 쏙 밀려요!</li>' +
+        '<li>숫자를 <b>1부터 8까지 차례대로</b> 만들어 보면 완성! 위 목표 그림처럼요.</li>' +
+        '<li><b>3×3</b>부터 시작해 보자! 익숙해지면 <b>4×4</b>에 도전!</li>' +
+      '</ol>' +
+      '<p class="tut-tip">💡 빈칸에서 멀리 떨어진 숫자는 안 움직여요. 빈칸 옆 숫자부터 차근차근!</p>' +
+    '</div>';
+  }
+  function tutCells(str) {
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i);
+      out += '<span class="tut-mc ' + (ch === 'F' ? 'on' : (ch === 'X' ? 'x' : '')) + '">' + (ch === 'X' ? '✕' : '') + '</span>';
+    }
+    return out;
+  }
+  function tutNgHTML() {
+    var ex = [
+      { clue: '5', cells: 'FFFFF', text: '한 줄 5칸을 전부 채워요' },
+      { clue: '3', cells: 'FFF..', text: '연속된 3칸을 채워요' },
+      { clue: '1 1', cells: 'F.F..', text: '사이에 1칸 이상 비우고 1칸씩!' },
+      { clue: '0', cells: 'XXXXX', text: '한 칸도 채우지 않아요 (전부 ✕)' }
+    ];
+    var cards = ex.map(function (e) {
+      return '<div class="tut-ex"><div class="tut-ex-row"><span class="tut-clue">' + e.clue + '</span>' +
+        '<span class="tut-mrow">' + tutCells(e.cells) + '</span></div>' +
+        '<p class="tut-extxt">' + e.text + '</p></div>';
+    }).join('');
+    return '<div class="tut-body">' +
+      '<div class="tut-exs">' + cards + '</div>' +
+      '<div class="tut-sec">조작법</div>' +
+      '<div class="tut-ops">' +
+        '<div><b>1번 탭</b> <span class="tut-dot on"></span> 채우기 (🟦)</div>' +
+        '<div><b>2번 탭</b> <span class="tut-dot x">✕</span> 비워두기</div>' +
+        '<div><b>3번 탭</b> <span class="tut-dot off"></span> 지우기 (빈칸으로)</div>' +
+      '</div>' +
+      '<p class="tut-tip">💡 큰 숫자 줄(5, 4, 3+1)부터 채우면 쉬워요! 맞는 칸은 2번 탭해서 ✕ 표시하며 풀어요.</p>' +
+    '</div>';
+  }
+  function openTut(kind) {
+    var tab = kind === 'ng' ? 'ng' : 'slide';
+    var tabs = '<div class="tut-tabs">' +
+      '<button type="button" class="tut-tab' + (tab === 'slide' ? ' on' : '') + '" data-act="tut-slide">숫자 슬라이딩</button>' +
+      '<button type="button" class="tut-tab' + (tab === 'ng' ? ' on' : '') + '" data-act="tut-ng">네모로직</button>' +
+      '</div>';
+    HBA.modal('<div class="tut">' +
+      '<h3>🧩 논리 퍼즐 하는 법</h3>' + tabs + (tab === 'ng' ? tutNgHTML() : tutSlideHTML()) +
+      '<div class="btns"><button class="btn" type="button" data-act="tut-close">알겠어요!</button></div>' +
+      '</div>');
+    HBA.modalAction = function (act) {
+      if (act === 'tut-close') { HBA.closeModal(); HBA.modalAction = null; }
+      else if (act === 'tut-slide') { openTut('slide'); }
+      else if (act === 'tut-ng') { openTut('ng'); }
+    };
+  }
+  HBA.openPuzzleTut = openTut;
 
   function renderBody(body, keepSlideNoModal) {
     if (P.tab === 'slide') renderSlide(body);

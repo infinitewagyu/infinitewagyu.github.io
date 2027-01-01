@@ -74,21 +74,39 @@
   HBA.Sfx = Sfx;
 
   /* ── 별 · 레벨 · 칭호 ─────────────────────── */
-  var MAX_STARS = 45;
+  var MAX_STARS = 57, MAX_LEVEL = 20, SPOT_STAGES = 8;
   HBA.MAX_STARS = MAX_STARS;
+  HBA.MAX_LEVEL = MAX_LEVEL;
   var TITLES = [
-    { min: 30, name: '브레인 킹', emoji: '👑', tag: 'KING' },
-    { min: 18, name: '퍼즐 마스터', emoji: '🧩', tag: 'MASTER' },
-    { min: 6, name: '추리 탐정', emoji: '🕵️', tag: 'DETECTIVE' },
-    { min: 0, name: '관찰 루키', emoji: '🔍', tag: 'ROOKIE' }
+    { min: 38, name: '브레인 킹', emoji: '👑', tag: 'KING', desc: '두뇌 오락실의 진짜 왕! 모든 퍼즐을 정복했어!' },
+    { min: 22, name: '퍼즐 마스터', emoji: '🧩', tag: 'MASTER', desc: '어려운 퍼즐도 척척 풀어내는 달인!' },
+    { min: 8, name: '추리 탐정', emoji: '🕵️', tag: 'DETECTIVE', desc: '단서를 모아 스스로 추리하는 탐정!' },
+    { min: 0, name: '관찰 루키', emoji: '🔍', tag: 'ROOKIE', desc: '작은 차이도 놓치지 않는 눈을 키우는 중!' }
   ];
+  HBA.TITLES = TITLES;
   function totalStars() {
     var s = 0, i;
-    for (i = 1; i <= 4; i++) s += clampStar(store.num('spot:' + i, 0));
+    for (i = 1; i <= SPOT_STAGES; i++) s += clampStar(store.num('spot:' + i, 0));
     [3, 4].forEach(function (n) { var r = store.json('slide:' + n, null); if (r && r.stars) s += clampStar(r.stars); });
     for (i = 0; i < 4; i++) s += clampStar(store.num('ng:' + i, 0));
     for (i = 1; i <= 5; i++) s += clampStar(store.num('esc:' + i, 0));
     return Math.min(s, MAX_STARS);
+  }
+  function spotStars() {
+    var s = 0, done = 0, i;
+    for (i = 1; i <= SPOT_STAGES; i++) { var v = clampStar(store.num('spot:' + i, 0)); s += v; if (v > 0) done++; }
+    return { stars: s, done: done, max: SPOT_STAGES * 3, stages: SPOT_STAGES };
+  }
+  function puzzleStars() {
+    var s = 0;
+    [3, 4].forEach(function (n) { var r = store.json('slide:' + n, null); if (r && r.stars) s += clampStar(r.stars); });
+    for (var i = 0; i < 4; i++) s += clampStar(store.num('ng:' + i, 0));
+    return s;
+  }
+  function escapeStars() {
+    var s = 0, done = 0;
+    for (var i = 1; i <= 5; i++) { var v = clampStar(store.num('esc:' + i, 0)); s += v; if (v > 0) done++; }
+    return { stars: s, done: done, max: 15 };
   }
   function clampStar(n) { n = Number(n) || 0; return Math.max(0, Math.min(3, Math.round(n))); }
   function titleFor(stars) { for (var i = 0; i < TITLES.length; i++) if (stars >= TITLES[i].min) return TITLES[i]; return TITLES[TITLES.length - 1]; }
@@ -98,7 +116,7 @@
     return better.length ? better[0] : null;
   }
   function levelInfo(stars) {
-    var lv = Math.min(15, 1 + Math.floor(stars / 3));
+    var lv = Math.min(MAX_LEVEL, 1 + Math.floor(stars / 3));
     var t = titleFor(stars);
     var nt = nextTitle(stars);
     var into = stars % 3;
@@ -116,6 +134,9 @@
     return h;
   }
   HBA.totalStars = totalStars;
+  HBA.spotStars = spotStars;
+  HBA.puzzleStars = puzzleStars;
+  HBA.escapeStars = escapeStars;
   HBA.levelInfo = levelInfo;
   HBA.titleFor = titleFor;
   HBA.starsHTML = starsHTML;
@@ -201,13 +222,8 @@
   function home() {
     var total = totalStars();
     var info = levelInfo(total);
-    var spotStars = 0, spotDone = 0, i;
-    for (i = 1; i <= 4; i++) { var s = clampStar(store.num('spot:' + i, 0)); spotStars += s; if (s > 0) spotDone++; }
-    var pzStars = 0;
-    [3, 4].forEach(function (n) { var r = store.json('slide:' + n, null); if (r && r.stars) pzStars += clampStar(r.stars); });
-    for (i = 0; i < 4; i++) pzStars += clampStar(store.num('ng:' + i, 0));
-    var escStars = 0, escDone = 0;
-    for (i = 1; i <= 5; i++) { var e = clampStar(store.num('esc:' + i, 0)); escStars += e; if (e > 0) escDone++; }
+    var sp = spotStars(), pzSt = puzzleStars(), es = escapeStars();
+    var spotStars_ = sp.stars, spotDone = sp.done, pzStars = pzSt, escStars = es.stars, escDone = es.done;
 
     var nextLine;
     if (info.nextTitle) nextLine = info.nextTitle.emoji + ' 다음 칭호 <b>' + info.nextTitle.name + '</b>까지 별 ' + info.toNextTitle + '개';
@@ -216,9 +232,11 @@
     var ladder = TITLES.slice().reverse().map(function (t) {
       var cur = t.name === info.title.name;
       var done = total >= t.min && !cur;
-      return '<li class="' + (cur ? 'cur' : (done ? 'done' : '')) + '"><i>' + t.emoji + '</i><b>' + t.name + '</b>' +
+      return '<li class="' + (cur ? 'cur' : (done ? 'done' : '')) + '">' +
+        '<button class="lrow" type="button" data-open-report aria-label="' + t.name + ' 칭호 설명 보기">' +
+        '<i>' + t.emoji + '</i><b>' + t.name + '</b>' +
         '<span class="th">' + (t.min === 0 ? '처음부터' : '별 ' + t.min + '개') + '</span>' +
-        '<em>' + (cur ? '지금 여기' : (done ? '달성' : '도전')) + '</em></li>';
+        '<em>' + (cur ? '지금 여기' : (done ? '달성' : '도전')) + '</em><span class="chev">›</span></button></li>';
     }).join('');
 
     var html =
@@ -229,7 +247,7 @@
           '<p class="sub">HAJUN BRAIN ARCADE</p>' +
           HBA.sfxButtonHTML() +
         '</div>' +
-        '<section class="card lvl" aria-label="두뇌 레벨">' +
+        '<button class="card lvl" type="button" data-open-report aria-label="두뇌 레벨 자세히 보기">' +
           '<div class="lvl-top">' +
             '<div class="lvl-badge"><span>LV</span><b>' + info.level + '</b></div>' +
             '<div class="lvl-info">' +
@@ -239,14 +257,15 @@
             '<div class="lvl-star"><span>⭐</span><b>' + total + '</b><i>/' + MAX_STARS + '</i></div>' +
           '</div>' +
           '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="' + (total >= MAX_STARS ? 3 : total % 3) + '"><i style="width:' + info.pct + '%"></i></div>' +
-        '</section>' +
+          '<span class="lvl-more"><span>📊 내 두뇌 리포트 &amp; 칭호 도감</span><b>›</b></span>' +
+        '</button>' +
         '<section class="games">' +
           '<button class="game" type="button" data-go="spot" style="--gc:#35e3c2">' +
             '<span class="g-art">' + SVG_SPOT + '</span>' +
             '<span class="g-txt">' +
               '<b class="g-name">틀린그림찾기 <em>SPOT</em></b>' +
-              '<i class="g-desc">괌 해변부터 고성 서재까지, 숨은 5곳!</i>' +
-              '<span class="g-prog">' + miniStars(spotStars, 12) + '<em>' + spotDone + '/4 스테이지 · ⭐' + spotStars + '/12</em></span>' +
+              '<i class="g-desc">괌 해변부터 보물섬까지, 숨은 5곳!</i>' +
+              '<span class="g-prog">' + miniStars(spotStars_, sp.max) + '<em>' + spotDone + '/8 스테이지 · ⭐' + spotStars_ + '/24</em></span>' +
             '</span>' +
             '<span class="g-go">›</span>' +
           '</button>' +
@@ -270,7 +289,7 @@
           '</button>' +
         '</section>' +
         '<section class="card ladder" aria-label="칭호 사다리">' +
-          '<div class="ldr-h">🏅 칭호 사다리 <small>별을 모아 칭호를 올려!</small></div>' +
+          '<div class="ldr-h">🏅 칭호 사다리 <small>눌러서 칭호 도감 보기</small></div>' +
           '<ul>' + ladder + '</ul>' +
         '</section>' +
         '<div class="foot">오늘도 뇌를 깨워 보자, 하준! 💙</div>' +
@@ -278,6 +297,11 @@
 
     var node = HBA.el(html);
     node.addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-open-report]')) {
+        Sfx.unlock(); Sfx.tap();
+        openReport();
+        return;
+      }
       var t = ev.target.closest('[data-go]');
       if (!t) return;
       Sfx.unlock(); Sfx.tap();
@@ -289,6 +313,50 @@
     var full = Math.round((got / max) * 3);
     return starsHTML(Math.max(0, Math.min(3, full)), false);
   }
+
+  /* ── 내 두뇌 리포트 & 칭호 도감 ──────────────── */
+  function openReport() {
+    var total = totalStars();
+    var info = levelInfo(total);
+    var sp = spotStars(), pz = puzzleStars(), es = escapeStars();
+    var nextLine = info.nextTitle
+      ? info.nextTitle.emoji + ' 다음 칭호 <b>' + info.nextTitle.name + '</b>까지 별 <b>' + info.toNextTitle + '개</b> 남았어!'
+      : '최고 칭호 달성! 진짜 브레인 킹이야 👑';
+    var rows = [
+      { emoji: '🔍', name: '틀린그림찾기', got: sp.stars, max: sp.max, col: '#35e3c2' },
+      { emoji: '🧩', name: '논리 퍼즐', got: pz, max: 18, col: '#ffcc3d' },
+      { emoji: '🕵️', name: '방탈출 추리', got: es.stars, max: es.max, col: '#7fb2ff' }
+    ].map(function (r) {
+      var pct = Math.round(r.got / r.max * 100);
+      return '<div class="rep-row"><span class="rep-ic">' + r.emoji + '</span>' +
+        '<span class="rep-game"><b>' + r.name + '</b><i class="rep-bar"><i style="width:' + pct + '%;background:' + r.col + '"></i></i></span>' +
+        '<span class="rep-num">' + r.got + '<small>/' + r.max + '</small></span></div>';
+    }).join('');
+    var ladder = TITLES.slice().reverse().map(function (t) {
+      var cur = t.name === info.title.name;
+      var done = total >= t.min && !cur;
+      var state = cur ? '도전 중' : (done ? '획득' : '도전');
+      return '<li class="' + (cur ? 'cur' : (done ? 'done' : '')) + '">' +
+        '<span class="rep-t-ic">' + t.emoji + '</span>' +
+        '<span class="rep-t-txt"><b>' + t.name + '</b><small>' + t.desc + '</small></span>' +
+        '<span class="rep-t-meta"><i>' + (t.min === 0 ? '0★' : '별 ' + t.min + '개') + '</i><em>' + state + '</em></span></li>';
+    }).join('');
+    HBA.modal(
+      '<div class="rep">' +
+        '<div class="rep-head"><div class="rep-big">' + info.title.emoji + '</div>' +
+        '<h3>' + info.title.name + '</h3>' +
+        '<p class="rep-tag">LV ' + info.level + ' · ' + info.title.tag + ' · ⭐ ' + total + '/' + MAX_STARS + '</p>' +
+        '<p class="rep-desc">' + info.title.desc + '</p></div>' +
+        '<div class="rep-next">' + nextLine + '</div>' +
+        '<div class="rep-sec-h">🎮 게임별 별 현황</div>' + rows +
+        '<div class="rep-sec-h">🏅 칭호 사다리</div><ul class="rep-ladder">' + ladder + '</ul>' +
+        '<div class="btns"><button class="btn" type="button" data-act="rep-close">확인!</button></div>' +
+      '</div>');
+    HBA.modalAction = function (act) {
+      if (act === 'rep-close') { HBA.closeModal(); HBA.modalAction = null; }
+    };
+  }
+  HBA.openReport = openReport;
 
   /* 카드 그림(인라인 SVG) */
   var SVG_SPOT =
